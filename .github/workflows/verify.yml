@@ -1,12 +1,17 @@
-name: Verify work publication
+name: Verify and publish work
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: work-pages-${{ github.ref }}-${{ github.event.pull_request.number || 'publish' }}
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -35,9 +40,23 @@ jobs:
           pnpm run build:lib
       - run: pnpm run fetch:inputs
       - run: pnpm build
-      - run: pnpm run pack:publication
-      - uses: actions/upload-artifact@v7
+      - run: node scripts/stage-pages.ts
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          name: work-publication
-          path: .tmp/publication/work-publication.zip
-          if-no-files-found: error
+          path: dist/pages
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy work to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

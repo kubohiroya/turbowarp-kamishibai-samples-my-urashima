@@ -1,3 +1,4 @@
+import publication from '../site/publication.json' with {type: 'json'};
 import assert from 'node:assert/strict';
 import {copyFile, cp, mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -39,7 +40,7 @@ for (const directory of ['assets', 'card-scenes']) {
 await writeFile(path.join(outputDirectory, 'dsl4-manifest.json'), `${JSON.stringify({
   ...build.artifactLock,
   sample: 'my-urashima',
-  publicUrl: 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/my-urashima/',
+  publicUrl: publication.publicUrl,
   web,
 }, null, 2)}\n`);
 process.stdout.write(`Verified my-urashima publications for ${build.artifactLock.runtime.version}.\n`);
