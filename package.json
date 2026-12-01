@@ -1,0 +1,28 @@
+{
+  "name": "turbowarp-kamishibai-samples-my-urashima",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "packageManager": "pnpm@11.28.8",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "fetch:inputs": "node scripts/fetch-release-inputs.ts",
+    "build": "node scripts/build-publication.ts",
+    "pack:publication": "node scripts/pack-work-publication.ts my-urashima stories/my-urashima dist/stories/my-urashima .tmp/publication",
+    "update:dsl4": "node scripts/build-my-urashima-dsl4.ts --write-lock",
+    "validate:dsl4": "node scripts/validate-my-urashima-dsl4.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "@kubohiroya/turbowarp-kamishibai-app": "3.2.5"
+  },
+  "devDependencies": {
+    "@kubohiroya/sb3-toolchain": "^0.28.0",
+    "@kubohiroya/turbowarp-sb3-save-format": "0.4.0",
+    "@turbowarp/packager": "3.13.0",
+    "yaml": "2.9.1"
+  }
+}
