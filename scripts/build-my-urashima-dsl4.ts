@@ -1,3 +1,4 @@
+import {installReturnToTitle} from './install-return-to-title.ts';
 import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import {migrateEditableBlockSource} from './migrate-embedded-yaml.ts';
 import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
@@ -250,7 +251,7 @@ export async function buildMyUrashimaDsl4({
       projectAssetsPath: buildManifest,
     });
     const intermediatePath = path.join(temporaryDirectory, 'with-assets.sb3');
-    await writeFile(intermediatePath, withAssets.archive);
+    await writeFile(intermediatePath, installReturnToTitle(withAssets.archive));
     const canonicalBytes = arrangeSb3(await canonicalizeSb3(
       intermediatePath,
       path.join(temporaryDirectory, 'canonical-source'),

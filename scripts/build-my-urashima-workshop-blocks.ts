@@ -1,3 +1,4 @@
+import {installReturnToTitle} from './install-return-to-title.ts';
 import {migrateEditableBlockSource} from './migrate-embedded-yaml.ts';
 import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
@@ -73,7 +74,7 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
       allowedAssetRoots: [path.join(options.storyDirectory, 'assets')],
     });
     const basePath = prefix + '-base.sb3';
-    await writeFile(basePath, base.archive);
+    await writeFile(basePath, installReturnToTitle(base.archive));
     const dialogueBase = prefix + '-dialogue.sb3';
     buildMyUrashimaDialogueBase(options.authoring.cli, sourcePath, basePath, dialogueBase);
     const authoredPath = prefix + '-authored.sb3';
