@@ -93,6 +93,11 @@ actors:
 cover:
   backdrop: Beach1
   bgm: Ocean Wave
+bubbleStyles:
+  OpeningNarration:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: narration
 textStyles:
   default:
     background: "#ffffff"
@@ -133,28 +138,20 @@ scenes:
     - transition:
         effect: fadeUp
         seconds: 1
-    - Narration.show:
-        skin: TextPlaceholder
-        x: 0
-        y: 0
-        scale: 100
-    - Narration.setText:
+    - narration:
         text: むかし
-        style: narration
-    - wait: 2
-    - Narration.setText:
+        styles: [OpeningNarration]
+        seconds: 2
+    - narration:
         text: むかし　むかし、
-        style: narration
-    - wait: 2
-    - Narration.setText:
+        styles: [OpeningNarration]
+        seconds: 2
+    - narration:
         text: |-
           むかし　むかし、
           あるところに...
-        style: narration
-    - wait: 2
-    - Narration.setText:
-        text: ""
-        style: narration
+        styles: [OpeningNarration]
+        seconds: 2
   beach:
     recognitionModel: PoseModel1
     actions:
