@@ -4,14 +4,14 @@
   "input": {
     "profile": "dsl4-workshop",
     "path": "my-urashima-4.0.sb3",
-    "size": 10991840,
-    "sha256": "39ecefcf3185fbf3f621c13e52b0858eaa93df30ccd6b08fc4c0bc0d6e9a7916"
+    "size": 10991931,
+    "sha256": "9a78988b6ca00f37fee13b9dda6a14bb5112b540733427f7e9a3f4079716608c"
   },
   "output": {
     "path": "web-4.0/index.html",
     "contentType": "text/html",
-    "size": 20749499,
-    "sha256": "45e7e5fd1d877ff091731660d7be086b8245224e86b151f6f240fa377ebf4610"
+    "size": 20749589,
+    "sha256": "eb7494d55bb5653613d5eeae09e500ed872d1b313817ffadcb47ebf33b37dd6b"
   },
   "packager": {
     "package": "@turbowarp/packager",
