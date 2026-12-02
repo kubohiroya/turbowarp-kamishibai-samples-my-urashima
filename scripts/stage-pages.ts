@@ -12,6 +12,7 @@ const publication = JSON.parse(await readFile(path.join(projectRoot, 'site/publi
   edition: string;
   publicUrl: string;
   samplesSourceCommit: string;
+  workSourceCommit: string;
 };
 const pages = path.join(projectRoot, 'dist/pages');
 const output = path.join(pages, publication.edition);
@@ -21,9 +22,12 @@ const html = (await readFile(path.join(projectRoot, 'site/index.html'), 'utf8'))
   .replace('{{appVersion}}', app.version)
   .replaceAll(/<!-- edit:([a-z0-9.-]+\.sb3) -->/gu, (_placeholder, filename: string) =>
     renderEditorButton(new URL(filename, publication.publicUrl).href));
-assert.match(publication.edition, /^editions\/samples-[a-f0-9]{7}$/u);
 assert.match(publication.samplesSourceCommit, /^[a-f0-9]{40}$/u);
-assert.equal(publication.edition.split('-').at(-1), publication.samplesSourceCommit.slice(0, 7));
+assert.match(publication.workSourceCommit, /^[a-f0-9]{40}$/u);
+assert.equal(
+  publication.edition,
+  'editions/app-' + app.version + '-' + publication.workSourceCommit.slice(0, 7),
+);
 
 await rm(pages, {recursive: true, force: true});
 await mkdir(path.dirname(output), {recursive: true});
