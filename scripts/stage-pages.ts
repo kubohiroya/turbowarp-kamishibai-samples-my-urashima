@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {retainPreviousPages} from './retain-pages.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
 import {renderEditorButton} from './editor-button.ts';
 
@@ -39,3 +40,5 @@ await writeFile(path.join(pages, '.nojekyll'), '');
 await writeFile(path.join(pages, 'index.html'),
   `<!doctype html><html lang="ja"><meta charset="utf-8"><title>${publication.title}</title>\n` +
   `<h1>${publication.title}</h1><p><a href="${publication.edition}/">作品の公開ページを開く</a></p></html>\n`);
+
+await retainPreviousPages(projectRoot, pages);
