@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私の浦島 | TurboWarp紙芝居</title>
+<style>
+:root { color-scheme: light dark; font: 100%/1.6 system-ui, sans-serif; }
+body { margin: 0; }
+header, main, footer { max-width: 1320px; margin: auto; padding: 1.25rem clamp(1rem, 5vw, 3rem); }
+header { border-bottom: 1px solid color-mix(in srgb, CanvasText 23%, transparent); }
+h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.2; }
+a { text-underline-offset: .16em; }
+nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.twpe-edit-button { display: inline-flex; align-items: center; gap: .35rem; }
+    :root { --ink: CanvasText; --muted: CanvasText; --paper: Canvas; --line: color-mix(in srgb, CanvasText 23%, Canvas); --accent: LinkText; }
+    main h2 { margin-block: 0 .5rem; }
+    .work-meta { display: grid; gap: .5rem; margin-block: .75rem; }
+    .work-meta div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .35rem 1rem; }
+    .work-meta dt { font-weight: 700; }
+    .work-meta dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) { .work-meta div { grid-template-columns: 1fr; gap: 0; } }
+    .work-layout { display: grid; gap: 24px clamp(24px, 4vw, 56px); align-items: start; }
+    .work-layout > * { min-width: 0; }
+    .work-content > :first-child, .work-content > :first-child > h2 { margin-top: 0; }
+    .work-content > * + * { margin-block: 28px 0; }
+    @media (min-width: 840px) {
+      .work-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+      .work-media { grid-column: 1; grid-row: 1 / span 2; }
+    }
+    .work-media { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 8px 24px rgb(89 61 43 / 8%); }
+    .work-media__animation { min-width: 0; margin: 0; }
+    .work-media__animation-frame { display: block; width: 100%; padding: 0; aspect-ratio: 16 / 9; overflow: hidden; border: 0; border-radius: 10px; background: #111; cursor: zoom-in; }
+    .work-media__animation picture, .work-media__animation img { display: block; width: 100%; height: 100%; }
+    .work-media__animation img { object-fit: cover; object-position: center 55%; }
+    .work-media__animation figcaption { padding-top: .65rem; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .work-media__animation figcaption a { color: inherit; }
+    .work-gallery { box-sizing: border-box; width: min(1000px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: clamp(10px, 2vw, 20px); border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
+    .work-gallery::backdrop { background: rgb(20 13 10 / 82%); }
+    .work-gallery__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .work-gallery__header h3 { margin: 0; font-size: 1.15rem; }
+    .work-gallery__close { min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+    .work-media__animation-frame:focus-visible, .work-gallery__close:focus-visible { outline: 3px solid #b86810; outline-offset: 2px; }
+    .work-carousel { min-width: 0; }
+    .work-carousel__stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; overflow: hidden; border-radius: 10px; background: #171311; color: white; }
+    .work-carousel__slide { display: grid; min-width: 0; margin: 0; grid-template-rows: auto minmax(2.8rem, auto); }
+    .work-carousel__image { display: block; width: 100%; aspect-ratio: 16 / 9; background: #050505; max-height: 60dvh; object-fit: contain; }
+    .work-carousel__caption { display: flex; justify-content: space-between; gap: 16px; padding: .7rem .8rem .8rem; color: #f4eee8; line-height: 1.45; }
+    .work-carousel__counter { flex: 0 0 auto; color: #c8b8ac; font-variant-numeric: tabular-nums; }
+    .work-carousel__nav { width: 36px; height: 54px; margin: 4px; padding: 0; border: 1px solid rgb(255 255 255 / 35%); border-radius: 9px; background: rgb(255 255 255 / 10%); color: white; cursor: pointer; font-size: 1.8rem; line-height: 1; }
+    .work-carousel__nav:hover { background: rgb(255 255 255 / 20%); }
+    .work-carousel__nav:focus-visible, .work-carousel__tab:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
+    .work-carousel__tabs { display: flex; gap: 8px; margin-top: 10px; padding: 3px 2px; overflow-x: auto; }
+    .work-carousel__tab { width: 88px; min-width: 64px; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #171311; cursor: pointer; opacity: .62; }
+    .work-carousel__tab[aria-selected="true"] { border-color: var(--accent); opacity: 1; }
+    .work-carousel__tab img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .work-carousel__status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 720px) {
+      .work-carousel__tab { width: 78px; }
+    }
+    @media (max-width: 460px) {
+      .work-carousel__stage { grid-template-columns: 38px minmax(0, 1fr) 38px; }
+      .work-carousel__nav { width: 32px; height: 48px; margin: 3px; }
+      .work-carousel__caption { display: block; font-size: .9rem; }
+      .work-carousel__counter { display: block; margin-top: .2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-carousel { scroll-behavior: auto; }
+    }
+</style>
+</head>
+<body>
+<header><nav aria-label="紙芝居サイト">
+<a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/">作品ライブラリ</a>
+<a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/">紙芝居の使い方</a>
+</nav></header>
+<main id="main-content">
+  <h1>私の浦島</h1>
+  <div class="work-layout">
+    <section aria-labelledby="work-overview">
+      <h2 id="work-overview">作品概要</h2>
+      <p>浦島太郎の台本を編集し、参加者のポーズを使った場面を作るワークショップ用サンプルです。</p>
+    </section>
+    <section class="work-media" aria-labelledby="my-urashima-media-heading">
+      <h2 id="my-urashima-media-heading">作品の場面紹介</h2>
+      <figure class="work-media__animation">
+        <button class="work-media__animation-frame" type="button" aria-haspopup="dialog" aria-controls="work-gallery" data-work-gallery-open aria-label="場面画像を拡大して見る">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{edition}}/card-scenes/01.webp">
+            <img src="{{edition}}/card-scenes.gif" alt="my-urashimaの浜辺、海中、竜宮城、玉手箱の4場面が切り替わるアニメーション" loading="lazy" decoding="async">
+          </picture>
+        </button>
+        <figcaption>GIFアニメ：Hiroya Kuboおよび親作品に含まれる個別素材の権利者（<a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/CARD_SCENES.md">利用条件</a>）</figcaption>
+      </figure>
+      <dialog class="work-gallery" id="work-gallery" aria-labelledby="work-gallery-title">
+        <div class="work-gallery__header">
+          <h3 id="work-gallery-title">作品の場面紹介</h3>
+          <button class="work-gallery__close" type="button" data-work-gallery-close aria-label="カルーセルを閉じる" autofocus>×</button>
+        </div>
+        <div class="work-carousel" data-work-carousel="my-urashima" role="region" aria-roledescription="カルーセル" aria-label="私の浦島のスクリーンショット">
+          <div class="work-carousel__stage">
+            <button class="work-carousel__nav" type="button" data-work-carousel-previous aria-label="前の場面">‹</button>
+            <figure class="work-carousel__slide" id="my-urashima-carousel-slide" role="tabpanel" aria-labelledby="my-urashima-carousel-tab-1">
+              <img class="work-carousel__image" data-work-carousel-image src="{{edition}}/card-scenes/01.webp" alt="浜辺で亀に声をかける浦島太郎" decoding="async">
+              <figcaption class="work-carousel__caption">
+                <span data-work-carousel-caption>浜辺で亀に出会う</span>
+                <span class="work-carousel__counter" aria-hidden="true" data-work-carousel-counter>1 / 4</span>
+              </figcaption>
+            </figure>
+            <button class="work-carousel__nav" type="button" data-work-carousel-next aria-label="次の場面">›</button>
+          </div>
+          <div class="work-carousel__tabs" role="tablist" aria-label="スクリーンショットを選択">
+            <button class="work-carousel__tab" id="my-urashima-carousel-tab-1" type="button" role="tab" aria-controls="my-urashima-carousel-slide" aria-selected="true" tabindex="0" data-work-carousel-index="0" aria-label="1枚目：浜辺で亀に出会う">
+              <img src="{{edition}}/card-scenes/01.webp" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="work-carousel__tab" id="my-urashima-carousel-tab-2" type="button" role="tab" aria-controls="my-urashima-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="1" aria-label="2枚目：海中を進む">
+              <img src="{{edition}}/card-scenes/02.webp" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="work-carousel__tab" id="my-urashima-carousel-tab-3" type="button" role="tab" aria-controls="my-urashima-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="2" aria-label="3枚目：乙姫が竜宮城へ歓迎">
+              <img src="{{edition}}/card-scenes/03.webp" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="work-carousel__tab" id="my-urashima-carousel-tab-4" type="button" role="tab" aria-controls="my-urashima-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="3" aria-label="4枚目：玉手箱を受け取る">
+              <img src="{{edition}}/card-scenes/04.webp" alt="" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <span class="work-carousel__status" role="status" aria-live="polite" data-work-carousel-status>1 / 4：浜辺で亀に出会う</span>
+          <script type="application/json" data-work-carousel-data>[{"src":"{{edition}}/card-scenes/01.webp","alt":"浜辺で亀に声をかける浦島太郎","caption":"浜辺で亀に出会う"},{"src":"{{edition}}/card-scenes/02.webp","alt":"海中で亀の背中に乗る浦島太郎","caption":"海中を進む"},{"src":"{{edition}}/card-scenes/03.webp","alt":"竜宮城で正規化後の乙姫に歓迎される浦島太郎","caption":"乙姫が竜宮城へ歓迎"},{"src":"{{edition}}/card-scenes/04.webp","alt":"竜宮城で乙姫から玉手箱を受け取る浦島太郎","caption":"玉手箱を受け取る"}]</script>
+        </div>
+      </dialog>
+    </section>
+    <div class="work-content">
+      <section aria-labelledby="work-info">
+        <h2 id="work-info">作品情報</h2>
+        <dl class="work-meta">
+          <div><dt>著作権者(ライセンス)</dt><dd>Hiroya Kubo (<a href="https://www.mozilla.org/MPL/2.0/">MPL-2.0</a>)</dd></div>
+          <div><dt>素材データの著作権者・ライセンス</dt><dd>BGMは <a href="https://scratch.mit.edu/credits">Scratch 音声ライブラリ</a>の音楽素材 (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ja">CC BY-SA 2.0</a>)。
+            <ul>
+              <li>Guitar Chords2 — Scott Berdahl</li>
+              <li>Medieval1・Medieval2 — Beau Silver</li>
+              <li>Odesong — <a href="https://www.codeweek.it/odetocode/">Brendan Paolini</a></li>
+              <li>Xylo2 — Scratch 音声ライブラリ</li>
+            </ul>
+            Princessの画像は Hiroya Kubo (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>)。<br><a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/">浦島太郎の素材情報</a></dd></div>
+          <div><dt>更新日</dt><dd><time datetime="2026-12-03">2026年12月3日</time></dd></div>
+          <div><dt>対応DSL</dt><dd>3.2／4.0</dd></div>
+          <div><dt>掲載区分</dt><dd>公式サンプル</dd></div>
+          <div><dt>掲載形態</dt><dd>当サイトで配布</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="work-distribution">
+        <h2 id="work-distribution">再生・編集・ダウンロード</h2>
+        <h3 id="dsl4">DSL 4.0</h3>
+        <p>外部YAML版は台本もダウンロードし、再生開始後に紙芝居メニューから読み込んでください。</p>
+        <p class="actions"><a href="{{edition}}/web-4.0/">Web版で再生</a>
+        <a href="{{edition}}/my-urashima.k4.yml" download>YAML台本</a>
+        <a href="{{edition}}/my-urashima-4.0.sb3" download>外部YAML版 SB3</a>
+        <!-- edit:my-urashima-4.0.sb3 --></p>
+        <p class="actions"><a href="{{edition}}/web-blocks-4.0/">ブロック台本版を再生</a>
+        <a href="{{edition}}/my-urashima-blocks-4.0.sb3" download>ブロック台本版 SB3</a>
+        <!-- edit:my-urashima-blocks-4.0.sb3 --></p>
+        <h4 id="block-workshop">講座用ブロック台本</h4>
+        <p>参加者のモデルに合わせて 2・3・4 ポーズ版のいずれかを選び、TurboWarp Plus Editor で開きます。</p>
+        <h5>ワークショップ資料の読み替え</h5>
+        <p>資料の「行頭の # を外す」は、ブロック版では使う場面の「この部分を使う」をオンにする操作です。
+        <a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/block-author-guides/dsl-4.0-block-author-guide/#workshop-poses">手順を見る</a></p>
+        <p class="actions"><a href="{{edition}}/my-urashima-2-poses-blocks-4.0.sb3" download>2ポーズ版 SB3</a>
+        <!-- edit:my-urashima-2-poses-blocks-4.0.sb3 --></p>
+        <p class="actions"><a href="{{edition}}/my-urashima-3-poses-blocks-4.0.sb3" download>3ポーズ版 SB3</a>
+        <!-- edit:my-urashima-3-poses-blocks-4.0.sb3 --></p>
+        <p class="actions"><a href="{{edition}}/my-urashima-4-poses-blocks-4.0.sb3" download>4ポーズ版 SB3</a>
+        <!-- edit:my-urashima-4-poses-blocks-4.0.sb3 --></p>
+        <h3 id="dsl32">DSL 3.2</h3>
+        <p class="actions"><a href="{{edition}}/my-urashima.sb3" download>外部TXT版 SB3</a>
+        <!-- edit:my-urashima.sb3 -->
+        <a href="{{edition}}/my-urashima.txt" download>TXT台本</a></p>
+      </section>
+      <details id="work-generation">
+        <summary>生成情報</summary>
+        <p>生成元 App {{appVersion}}。<a href="{{edition}}/dsl4-manifest.json">生成記録</a> ／ <a href="{{edition}}/">版付き公開ページ</a></p>
+      </details>
+    </div>
+  </div>
+</main>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-work-carousel]');
+      const dialog = document.querySelector('#work-gallery');
+      const opener = document.querySelector('[data-work-gallery-open]');
+      const slides = JSON.parse(root.querySelector('[data-work-carousel-data]').textContent);
+      const image = root.querySelector('[data-work-carousel-image]');
+      const caption = root.querySelector('[data-work-carousel-caption]');
+      const counter = root.querySelector('[data-work-carousel-counter]');
+      const status = root.querySelector('[data-work-carousel-status]');
+      const panel = root.querySelector('[role="tabpanel"]');
+      const tabs = [...root.querySelectorAll('[data-work-carousel-index]')];
+      let activeIndex = 0;
+
+      function render(index, focusTab = false) {
+        activeIndex = (index + slides.length) % slides.length;
+        const slide = slides[activeIndex];
+        image.src = slide.src;
+        image.alt = slide.alt;
+        caption.textContent = slide.caption;
+        counter.textContent = String(activeIndex + 1) + ' / ' + String(slides.length);
+        status.textContent = String(activeIndex + 1) + ' / ' + String(slides.length) + '：' + slide.caption;
+        for (const [tabIndex, tab] of tabs.entries()) {
+          const selected = tabIndex === activeIndex;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) panel.setAttribute('aria-labelledby', tab.id);
+          if (selected && focusTab) tab.focus();
+        }
+      }
+
+      opener.addEventListener('click', () => {
+        render(0);
+        dialog.showModal();
+      });
+      dialog.querySelector('[data-work-gallery-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => opener.focus({preventScroll: true}));
+      root.querySelector('[data-work-carousel-previous]').addEventListener('click', () => render(activeIndex - 1));
+      root.querySelector('[data-work-carousel-next]').addEventListener('click', () => render(activeIndex + 1));
+      for (const [index, tab] of tabs.entries()) tab.addEventListener('click', () => render(index));
+      dialog.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowLeft: activeIndex - 1,
+          ArrowRight: activeIndex + 1,
+          Home: 0,
+          End: slides.length - 1,
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        render(destinations[event.key], true);
+      });
+    })();
+  </script>
+<footer><a href="{{edition}}/README.md">ライセンス・利用条件</a></footer>
+</body>
+</html>

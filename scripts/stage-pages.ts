@@ -18,10 +18,15 @@ const pages = path.join(projectRoot, 'dist/pages');
 const output = path.join(pages, publication.edition);
 const built = path.join(projectRoot, 'dist/stories', publication.story);
 const app = await readAppRelease();
-const html = (await readFile(path.join(projectRoot, 'site/index.html'), 'utf8'))
-  .replace('{{appVersion}}', app.version)
-  .replaceAll(/<!-- edit:([a-z0-9.-]+\.sb3) -->/gu, (_placeholder, filename: string) =>
-    renderEditorButton(new URL(filename, publication.publicUrl).href));
+async function renderPage(filename: string): Promise<string> {
+  return (await readFile(path.join(projectRoot, 'site', filename), 'utf8'))
+    .replaceAll('{{appVersion}}', app.version)
+    .replaceAll('{{edition}}', publication.edition)
+    .replaceAll(/<!-- edit:([a-z0-9.-]+\.sb3) -->/gu, (_placeholder, project: string) =>
+      renderEditorButton(new URL(project, publication.publicUrl).href));
+}
+
+const [html, details] = await Promise.all([renderPage('index.html'), renderPage('details.html')]);
 assert.match(publication.samplesSourceCommit, /^[a-f0-9]{40}$/u);
 assert.match(publication.workSourceCommit, /^[a-f0-9]{40}$/u);
 assert.equal(
@@ -32,17 +37,17 @@ assert.equal(
 await rm(pages, {recursive: true, force: true});
 await mkdir(path.dirname(output), {recursive: true});
 await cp(built, output, {recursive: true});
-for (const match of html.matchAll(/href="([a-z0-9./-]+)"/gu)) {
-  const target = match[1]!;
-  assert((await stat(path.join(output, target.endsWith('/') ? target + 'index.html' : target))).isFile(),
-    `Missing published link target: ${target}`);
-}
 await cp(path.join(projectRoot, 'LICENSE'), path.join(output, 'LICENSE'));
 await cp(path.join(projectRoot, 'site/publication.json'), path.join(output, 'publication.json'));
 await writeFile(path.join(output, 'index.html'), html);
+for (const [page, directory] of [[html, output], [details, pages]] as const) {
+  for (const match of page.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
+    const target = match[1]!;
+    assert((await stat(path.join(directory, target.endsWith('/') ? target + 'index.html' : target))).isFile(),
+      `Missing published link target: ${target}`);
+  }
+}
 await writeFile(path.join(pages, '.nojekyll'), '');
-await writeFile(path.join(pages, 'index.html'),
-  `<!doctype html><html lang="ja"><meta charset="utf-8"><title>${publication.title}</title>\n` +
-  `<h1>${publication.title}</h1><p><a href="${publication.edition}/">作品の公開ページを開く</a></p></html>\n`);
+await writeFile(path.join(pages, 'index.html'), details);
 
 await retainPreviousPages(projectRoot, pages);
