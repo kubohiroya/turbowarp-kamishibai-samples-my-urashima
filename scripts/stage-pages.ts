@@ -3,6 +3,7 @@ import {cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {retainPreviousPages} from './retain-pages.ts';
+import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
 import {renderEditorButton} from './editor-button.ts';
 
@@ -14,6 +15,7 @@ const publication = JSON.parse(await readFile(path.join(projectRoot, 'site/publi
   samplesSourceCommit: string;
   workSourceCommit: string;
 };
+const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const output = path.join(pages, publication.edition);
 const built = path.join(projectRoot, 'dist/stories', publication.story);
@@ -22,6 +24,7 @@ async function renderPage(filename: string): Promise<string> {
   return (await readFile(path.join(projectRoot, 'site', filename), 'utf8'))
     .replaceAll('{{appVersion}}', app.version)
     .replaceAll('{{edition}}', publication.edition)
+    .replaceAll('{{thumbnailPath}}', thumbnails.href)
     .replaceAll(/<!-- edit:([a-z0-9.-]+\.sb3) -->/gu, (_placeholder, project: string) =>
       renderEditorButton(new URL(project, publication.publicUrl).href));
 }
@@ -35,6 +38,7 @@ assert.equal(
 );
 
 await rm(pages, {recursive: true, force: true});
+await thumbnails.publish(pages);
 await mkdir(path.dirname(output), {recursive: true});
 await cp(built, output, {recursive: true});
 await cp(path.join(projectRoot, 'LICENSE'), path.join(output, 'LICENSE'));
