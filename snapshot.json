@@ -1,0 +1,118 @@
+{
+  "edition": "editions/app-4.0.74-2976f87",
+  "deployedFrom": "e540177c552c992dbb9a0d348d97376076649ac7",
+  "files": {
+    "LICENSE": {
+      "size": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    "README.md": {
+      "size": 10494,
+      "sha256": "31d72242cd4fd8451eef3aa41371842fa4b2aadbaf88631a4cb9ff74d37de0a5"
+    },
+    "artifacts.lock.json": {
+      "size": 2662,
+      "sha256": "e9e9f2910cfac09cba9d29b5bc7a52f8cf638b02bd33a7e6a00674aad3741d9b"
+    },
+    "assets/Princess-720.png": {
+      "size": 92889,
+      "sha256": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178"
+    },
+    "card-scenes.gif": {
+      "size": 96518,
+      "sha256": "1b33afc41316e906fafa8a97d8ff32e155e2cf06d7689a5b9c104c1e76f0c83d"
+    },
+    "card-scenes/01.webp": {
+      "size": 86352,
+      "sha256": "c0794984e3f8034ddeb4aedfbd83cfbf1ce9be8203ad8220ef41598fb107103e"
+    },
+    "card-scenes/02.webp": {
+      "size": 94400,
+      "sha256": "3516da92d36753c44c837fcbd36d45b0b795702461fda392a291e8af1f197827"
+    },
+    "card-scenes/03.webp": {
+      "size": 157440,
+      "sha256": "769042e304dff8f433d95d8d0ccfb758482e660e18e9e2caacd135757ce214e2"
+    },
+    "card-scenes/04.webp": {
+      "size": 150396,
+      "sha256": "fb7ac92cb00ee84f2946ad3114fe7e08c523a9b498dac953ecfd45079d827c10"
+    },
+    "dsl4-artifacts.lock.json": {
+      "size": 19686,
+      "sha256": "fcd19fdac1b9b99499b43585cd7b6ce83ec060653327c7ddc84f421113d35a2b"
+    },
+    "dsl4-manifest.json": {
+      "size": 22284,
+      "sha256": "ce4e3327d587b70e4f74d853b7c740afc6e1cb5421418a75c5eb3eb778873b00"
+    },
+    "dsl4-web-artifacts.lock.json": {
+      "size": 2264,
+      "sha256": "0e297c96be0272ac9af3605b8036b8fd850f3958d3d17c922bc5d688ad57f475"
+    },
+    "index.html": {
+      "size": 5855,
+      "sha256": "7241047cac35af0af509602c7c751b8f12d369b7c0ab83a90ea7a3f8c9739e71"
+    },
+    "my-urashima-2-poses-blocks-4.0.sb3": {
+      "size": 11022018,
+      "sha256": "508f6916870774fee8ee7a9b3c09eb52bd064e0a64b92d7157230625ea5cf718"
+    },
+    "my-urashima-3-poses-blocks-4.0.sb3": {
+      "size": 11022105,
+      "sha256": "a858d0c267d83b5fdba043553516b1fb6d51dee1a0dd332269cf524737db1d63"
+    },
+    "my-urashima-4-poses-blocks-4.0.sb3": {
+      "size": 11022302,
+      "sha256": "4c9d7165876e292aa5d598695e261f04bc8a8b239c79734b3c711846392a9695"
+    },
+    "my-urashima-4.0.sb3": {
+      "size": 10991931,
+      "sha256": "9a78988b6ca00f37fee13b9dda6a14bb5112b540733427f7e9a3f4079716608c"
+    },
+    "my-urashima-blocks-4.0.sb3": {
+      "size": 11021614,
+      "sha256": "487da762eec0c4e8d45f11d3b4077d7dd203bd19aaf888949fa5c9e6bde25cdf"
+    },
+    "my-urashima.k4.yml": {
+      "size": 13598,
+      "sha256": "962eb19f6de2b774fd03d8ae73c1ed5d0ba13668b460ce4c722259c9464f8b5e"
+    },
+    "my-urashima.manifest.json": {
+      "size": 30169,
+      "sha256": "c47a11955b30175f8906b844cac1625340f38f42f369af7f187a9595807eec4d"
+    },
+    "my-urashima.sb3": {
+      "size": 9883526,
+      "sha256": "acb5a3e922ee99e4f44c630485c18f60028a91107ed67e0ea8caa8a0a6fdbf8a"
+    },
+    "my-urashima.txt": {
+      "size": 8522,
+      "sha256": "c0f4e2b284df744f8e55fc01197cd19db45780400c8dcc824f300b7390d4129b"
+    },
+    "project-assets-dsl4.yml": {
+      "size": 10410,
+      "sha256": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020"
+    },
+    "project-assets.yml": {
+      "size": 428,
+      "sha256": "72b55d5fb150133e3261d55cbcc056df3a5abe4df8c6d34cf20983bc13416600"
+    },
+    "publication.json": {
+      "size": 378,
+      "sha256": "15036216ad277430303c2753b334a19556ff59f4732e26436dee44414c0463af"
+    },
+    "sample.config.json": {
+      "size": 3387,
+      "sha256": "9348f5fbe2f87b4c646673c63b604a85323c48b088838e0812afb728bcae099a"
+    },
+    "web-4.0/index.html": {
+      "size": 20749589,
+      "sha256": "eb7494d55bb5653613d5eeae09e500ed872d1b313817ffadcb47ebf33b37dd6b"
+    },
+    "web-blocks-4.0/index.html": {
+      "size": 20784071,
+      "sha256": "3e8f16dc31a35467454bba6dde5386e7d0253eac19692e49fc1b6f7be1d3b79b"
+    }
+  }
+}
