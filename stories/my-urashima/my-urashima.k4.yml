@@ -12,6 +12,8 @@ controls:
       ArrowRight: rehearsal.skipAction
       ArrowDown: rehearsal.skipScene
 assets:
+  DialogueNextA: {kind: image, file: next-a.svg}
+  DialogueNextB: {kind: image, file: next-b.svg}
   Urashima-walk-1: costume:Urashima
   Urashima-help-1: costume:Urashima
   Urashima-dance-1: costume:Urashima
@@ -98,6 +100,9 @@ bubbleStyles:
     placement: CENTER
     visualStyle: NO_BUBBLE
     textStyle: narration
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
 textStyles:
   default:
     background: "#ffffff"
@@ -142,16 +147,19 @@ scenes:
         text: むかし
         styles: [OpeningNarration]
         seconds: 2
+        waitFor: advance
     - narration:
         text: むかし　むかし、
         styles: [OpeningNarration]
         seconds: 2
+        waitFor: advance
     - narration:
         text: |-
           むかし　むかし、
           あるところに...
         styles: [OpeningNarration]
         seconds: 2
+        waitFor: advance
   beach:
     recognitionModel: PoseModel1
     actions:

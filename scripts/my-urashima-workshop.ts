@@ -16,6 +16,7 @@ export function createMyUrashimaDialogueSource(source: string): string {
     story.assets[id] = {kind: 'image', file: myUrashimaDialogueFrames[index]};
   }
   story.bubbleStyles = {
+    ...story.bubbleStyles,
     Dialogue: {
       textStyle: 'default',
       visualStyle: 'NORMAL',
