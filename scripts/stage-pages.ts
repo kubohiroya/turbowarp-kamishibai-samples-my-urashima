@@ -38,6 +38,7 @@ assert.equal(
 );
 
 await rm(pages, {recursive: true, force: true});
+await cp(path.join(projectRoot, 'site/thumbnail-history'), path.join(pages, 'media'), {recursive: true});
 await thumbnails.publish(pages);
 await mkdir(path.dirname(output), {recursive: true});
 await cp(built, output, {recursive: true});
