@@ -3,44 +3,44 @@
     {
       "poseCount": 2,
       "path": "my-urashima-2-poses-blocks-4.0.sb3",
-      "size": 11024712,
-      "sha256": "6976b9ce3a82be74f2f4e3618dd7fdb9d8295c8f1be141175036dca669a92e31",
-      "sourceSha256": "982d4fda2fbd1cb7cfe644f346a61276969ca297d9986c4755ec7d309f99a9d6"
+      "size": 11132217,
+      "sha256": "d121f8dc12ce277c5ca5cb534fcac099648d2d949a56d2708372b83e33f49297",
+      "sourceSha256": "634d56a018b27a1858c779034954d753807a0260deba01ba2ef9fc634d593804"
     },
     {
       "poseCount": 3,
       "path": "my-urashima-3-poses-blocks-4.0.sb3",
-      "size": 11024828,
-      "sha256": "f0ac1f374dfe27719eb3118635f91340581ca6085fce8f998cc3c649e8d26f55",
-      "sourceSha256": "26292bf844ed246e00f56ce9ad5e2f8eb631266d030ff3acde22071e12cf2fa8"
+      "size": 11132292,
+      "sha256": "15aecbde5a6aecd10c64b65199bff016ea314ace79ef1435c51054eca17c3a69",
+      "sourceSha256": "863a446588a6fef053e625f4e2c8326ba24f68222a6af6c02545bf7c84cec567"
     },
     {
       "poseCount": 4,
       "path": "my-urashima-4-poses-blocks-4.0.sb3",
-      "size": 11024986,
-      "sha256": "809d9b43f6ce0e9382e9634a40e422a61c3aff1c5c377670fc1cf56fe47ed065",
-      "sourceSha256": "735b7538c81b4f526410c9dc16c3e069cb36e37ce825cfaf6eac863e287076b3"
+      "size": 11132442,
+      "sha256": "16ad10d5a70361358473e5cfe291f0b0a0998d8190d905ba4e7f77c90e5f8dc4",
+      "sourceSha256": "f35cf177c579f68bfb6460968df3bf19caf4d8bb35fe81c100969a9a6b26ad23"
     }
   ],
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.76",
-    "commit": "224f5b504836d410831924781546bfc1a9fd1c74",
-    "basePath": "app-base/kamishibai-4.0.76.sb3",
-    "baseSourceIdentity": "sha256:f0a83684207512564109b93cc959087c0cfb88b9f6ca9741ef3fa9fa331b41ac",
-    "baseSize": 1649815,
-    "baseSha256": "870b25c0f175c6b989ca526f061298e67a0d9a1551279d6695b24e13726704a2"
+    "version": "4.0.86",
+    "commit": "ae3378e73393cee309b3a1debf1188b993609dac",
+    "basePath": "app-base/kamishibai-4.0.86.sb3",
+    "baseSourceIdentity": "sha256:3710f6a885743b5df0b3ecf1bca2b695e809f406d28e62591b8ec96fa2bb7322",
+    "baseSize": 1756439,
+    "baseSha256": "318cc7b53ae3134b767fe4d0d6f7f7c0a1435f662aa89fd553a36b7f6b94a8bd"
   },
   "blockAuthoring": {
     "sourceSections": true,
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "commit": "224f5b504836d410831924781546bfc1a9fd1c74"
+    "commit": "ae3378e73393cee309b3a1debf1188b993609dac"
   },
   "blocksOutput": {
     "path": "my-urashima-blocks-4.0.sb3",
-    "size": 11024295,
-    "sha256": "04cd20a31ee777c3e4c3b4621a4880fcc21d0db42717f8c394f3d9267e523ea6",
+    "size": 11131792,
+    "sha256": "3510dee34c2a1aada16d6dfbe564fe3ccffa671be3dbaf70ea2454f97595f9d5",
     "archiveEntryCount": 52,
     "targetNames": [
       "Stage",
@@ -57,14 +57,14 @@
     "input": {
       "profile": "dsl4-workshop",
       "path": "my-urashima-blocks-4.0.sb3",
-      "size": 11024295,
-      "sha256": "04cd20a31ee777c3e4c3b4621a4880fcc21d0db42717f8c394f3d9267e523ea6"
+      "size": 11131792,
+      "sha256": "3510dee34c2a1aada16d6dfbe564fe3ccffa671be3dbaf70ea2454f97595f9d5"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 20798321,
-      "sha256": "b11244aaf7a4f020a63cd0a48aa652e9f3259516f56a0f5fb7a9a2263b878104"
+      "size": 21247463,
+      "sha256": "050bb32c03d3cc6c06948be174a5c8633d88498c702431e4276a48a7502cf0a8"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -85,7 +85,7 @@
         {
           "id": "kubohiroyakamishibai4",
           "source": "input-sb3-data-url",
-          "sha256": "d427c34d37f8cba7aa0f7f81352fd212d0a3400654663c6e05072e8515c70fb8"
+          "sha256": "4f93aa5fc57283c087de21df3adcc432dd142a2bdb87d273c64c5df9bb6000ff"
         }
       ],
       "scratchRender": {
@@ -144,8 +144,8 @@
   },
   "source": {
     "path": "my-urashima.k4.yml",
-    "size": 13837,
-    "sha256": "5708a3013be206294209b7687279b7189148dc23e07fc88dbdb8fb7a98c9202d"
+    "size": 14822,
+    "sha256": "d5701a01f4051085a7c1770b322efda451b572734f1311f4eb5f11928cd387b9"
   },
   "dialogueFrames": [
     {
@@ -604,8 +604,8 @@
   },
   "output": {
     "path": "my-urashima-4.0.sb3",
-    "size": 10995681,
-    "sha256": "52e5e0209573d7a9ce13180ff87c9a475e0ca9f93f2b43b64bedef2f687aea79",
+    "size": 11101973,
+    "sha256": "65f15a9ddfe29b9b9e756a658cd3eade0d82bbc8c1a911134bead7f35243d0e0",
     "archiveEntryCount": 52,
     "targetNames": [
       "Stage",
