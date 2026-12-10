@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "capturedAt": "2026-12-03",
-  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/web-blocks-4.0/",
-  "captureProjectUrl": null,
-  "sourceCommit": "c4b2b7f9590c3669d806ac889a540f1b978fb1e3",
-  "method": "公開版の舞台を使用。台詞・カメラ・認識UIを停止し、台本に基づく撮影用の静止配置を一時適用。作品のSB3は変更しない。",
+  "capturedAt": "2026-12-11",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.86-77aebad/web-blocks-4.0/",
+  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.86-77aebad/my-urashima-blocks-4.0.sb3",
+  "sourceCommit": "77aebad8885170e9d64ae4a4d6834d720fe8fbbb",
+  "method": "App 4.0.86の生成済みWeb版をChromiumで開き、記録した構図を使って4場面を撮影。",
   "frames": [
     {
       "stage": "Beach1",
@@ -81,22 +81,34 @@
     "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
   },
   "sourceFiles": {
-    "app-release.json": "d9f83f022f018f4937c3cb3cb3da44196b616c7b8eace514fc93e2c38f97372f",
+    "app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
     "stories/my-urashima/artifacts.lock.json": "e9e9f2910cfac09cba9d29b5bc7a52f8cf638b02bd33a7e6a00674aad3741d9b",
     "stories/my-urashima/assets/Princess-720.png": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178",
-    "stories/my-urashima/dsl4-artifacts.lock.json": "0eef78555f17cc65d3528112435c7a597ff84d6c7376851d584c079610b78809",
-    "stories/my-urashima/dsl4-web-artifacts.lock.json": "36d4395df40bc5cd99444f44dce46a956959a469dcb4ecdd97cf43e950d8ea9b",
-    "stories/my-urashima/my-urashima.k4.yml": "5708a3013be206294209b7687279b7189148dc23e07fc88dbdb8fb7a98c9202d",
+    "stories/my-urashima/dsl4-artifacts.lock.json": "5a18220eb7406e035a1dcfa7630851a414d3e4e672b6c4ad3e02a21aa8cd3e21",
+    "stories/my-urashima/dsl4-web-artifacts.lock.json": "86b02cd60437bfc224e6bdbee5f5fba1ca5d7696831ebf165db1fd095129c1bc",
+    "stories/my-urashima/my-urashima.k4.yml": "d5701a01f4051085a7c1770b322efda451b572734f1311f4eb5f11928cd387b9",
     "stories/my-urashima/next-a.svg": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a",
     "stories/my-urashima/next-b.svg": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b",
     "stories/my-urashima/project-assets-dsl4.yml": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020",
     "stories/my-urashima/project-assets.yml": "72b55d5fb150133e3261d55cbcc056df3a5abe4df8c6d34cf20983bc13416600"
   },
   "files": {
-    "card-scenes.gif": "fdcbe2a611635a9c857d37037e02ced031d01dcd0014ad5f97cd9a8eaad9b107",
-    "card-scenes/01.webp": "0e334b061c55c8037ac1a43756252afc61559afbb01cc605b2ff1692ffe6e745",
-    "card-scenes/02.webp": "d77b166ad0f3b9b06bad1b54d16144e7c840d7e41c5b509c8bffa8219bddfb60",
-    "card-scenes/03.webp": "c783e9680b7298f594a077a79ab26179cb2a66db168f766b701e47a202929818",
-    "card-scenes/04.webp": "7178c7e365133f3227eb624f5f7aebacb1d3a1d42a22b750cc3cedf923ba7931"
+    "card-scenes.gif": "76e1612dff8729028b2f6f24fc3d791c48a98399740738c2382a32c35084e982",
+    "card-scenes/01.webp": "476776d5d8239e67f20ccd2eca1ff7ad3729f11ac4c9a90c69d84675ca1417d8",
+    "card-scenes/02.webp": "6b447f19fb8cf96b4c551f39bf11cfcdcac5d380f2fc49a8d0239061b341726e",
+    "card-scenes/03.webp": "f0f08d1211c28bb864d4bdc2c88ea1ba98e16d43cf51beea12b203520eb93751",
+    "card-scenes/04.webp": "8ecbd70810e3a930ee19df7333b13ee7fe4ef7fbfff562e38a3909d1a158a94c"
+  },
+  "captureArtifacts": {
+    "playback": {
+      "path": "my-urashima-blocks-4.0.sb3",
+      "size": 11131792,
+      "sha256": "3510dee34c2a1aada16d6dfbe564fe3ccffa671be3dbaf70ea2454f97595f9d5"
+    },
+    "web": {
+      "path": "web-blocks-4.0/index.html",
+      "size": 21247463,
+      "sha256": "050bb32c03d3cc6c06948be174a5c8633d88498c702431e4276a48a7502cf0a8"
+    }
   }
 }
