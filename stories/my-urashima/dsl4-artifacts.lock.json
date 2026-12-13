@@ -3,23 +3,23 @@
     {
       "poseCount": 2,
       "path": "my-urashima-2-poses-blocks-4.0.sb3",
-      "size": 11147423,
-      "sha256": "064c6260112f8bc46648f007c902fdb805a9980f50b6aa6b9fcbb82a876d937f",
-      "sourceSha256": "634d56a018b27a1858c779034954d753807a0260deba01ba2ef9fc634d593804"
+      "size": 11147499,
+      "sha256": "2282200bf42871a234d21e782829fb0293c6ea4b3509aa189976b350794141f1",
+      "sourceSha256": "45948879676b85ed1bc3dc851adf3fbe20020b4894574b44d089d8dcc831f88c"
     },
     {
       "poseCount": 3,
       "path": "my-urashima-3-poses-blocks-4.0.sb3",
-      "size": 11147529,
-      "sha256": "1727fb109de69f56c1b0fbd381fe9c2661f320e0bcd38d01feb530f1d5ecfd8a",
-      "sourceSha256": "863a446588a6fef053e625f4e2c8326ba24f68222a6af6c02545bf7c84cec567"
+      "size": 11147618,
+      "sha256": "cee2d6039f82c97d9a04519a0b1e727fda5cda4bccd1fd74db4fc149fa1a8bb4",
+      "sourceSha256": "1bbc93b716d56a6ef39ccb5da2976c25c67e423c8e6d6265316bbe12ca2a0ec2"
     },
     {
       "poseCount": 4,
       "path": "my-urashima-4-poses-blocks-4.0.sb3",
-      "size": 11147708,
-      "sha256": "6124702391d37bf7c0d42633025236a6e6b5632abacf4c913f5dba7b6a6d6316",
-      "sourceSha256": "f35cf177c579f68bfb6460968df3bf19caf4d8bb35fe81c100969a9a6b26ad23"
+      "size": 11147739,
+      "sha256": "e7b7e3905b3928d3e330acf347358550b215fb83a24e133c1dda10d1256de672",
+      "sourceSha256": "f150a0670eaf198aa493a80e0b4d75330cf14933ad4831335dbd6a2c08912e80"
     }
   ],
   "formatVersion": 1,
@@ -39,8 +39,8 @@
   },
   "blocksOutput": {
     "path": "my-urashima-blocks-4.0.sb3",
-    "size": 11146987,
-    "sha256": "33ee56aa2656a91e6bbcb1ee9230524a45762a243f257bb20f351d3229cd961d",
+    "size": 11147036,
+    "sha256": "d9e0388bd1785138db30e4c20c3d0ef274b63dbda3381bea447bf0bb941f1495",
     "archiveEntryCount": 48,
     "targetNames": [
       "Stage",
@@ -57,14 +57,14 @@
     "input": {
       "profile": "dsl4-workshop",
       "path": "my-urashima-blocks-4.0.sb3",
-      "size": 11146987,
-      "sha256": "33ee56aa2656a91e6bbcb1ee9230524a45762a243f257bb20f351d3229cd961d"
+      "size": 11147036,
+      "sha256": "d9e0388bd1785138db30e4c20c3d0ef274b63dbda3381bea447bf0bb941f1495"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 21314413,
-      "sha256": "f0c778f4a2118625bbe2dd524a5b509ad74ef208c9d98e89b1b305955c510b0f"
+      "size": 21314483,
+      "sha256": "b0fdcc9094953eeea89778dc70f582760d1ec7a2dd7ce30bbf31ee248d635cb1"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -144,8 +144,8 @@
   },
   "source": {
     "path": "my-urashima.k4.yml",
-    "size": 14822,
-    "sha256": "d5701a01f4051085a7c1770b322efda451b572734f1311f4eb5f11928cd387b9"
+    "size": 14890,
+    "sha256": "60d0e04d97bf30165b5b2ed7b7fa760c999a15bfe2c46ec5006697a36609efa5"
   },
   "dialogueFrames": [
     {

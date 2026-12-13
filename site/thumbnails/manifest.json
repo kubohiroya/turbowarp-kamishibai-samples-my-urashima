@@ -83,14 +83,14 @@
   "sourceFiles": {
     "stories/my-urashima/artifacts.lock.json": "e9e9f2910cfac09cba9d29b5bc7a52f8cf638b02bd33a7e6a00674aad3741d9b",
     "stories/my-urashima/assets/Princess-720.png": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178",
-    "stories/my-urashima/my-urashima.k4.yml": "d5701a01f4051085a7c1770b322efda451b572734f1311f4eb5f11928cd387b9",
     "stories/my-urashima/next-a.svg": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a",
     "stories/my-urashima/next-b.svg": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b",
     "stories/my-urashima/project-assets-dsl4.yml": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020",
     "stories/my-urashima/project-assets.yml": "72b55d5fb150133e3261d55cbcc056df3a5abe4df8c6d34cf20983bc13416600",
     "site/thumbnails/capture-inputs/app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
     "site/thumbnails/capture-inputs/stories/my-urashima/dsl4-artifacts.lock.json": "5a18220eb7406e035a1dcfa7630851a414d3e4e672b6c4ad3e02a21aa8cd3e21",
-    "site/thumbnails/capture-inputs/stories/my-urashima/dsl4-web-artifacts.lock.json": "86b02cd60437bfc224e6bdbee5f5fba1ca5d7696831ebf165db1fd095129c1bc"
+    "site/thumbnails/capture-inputs/stories/my-urashima/dsl4-web-artifacts.lock.json": "86b02cd60437bfc224e6bdbee5f5fba1ca5d7696831ebf165db1fd095129c1bc",
+    "site/thumbnails/capture-inputs/stories/my-urashima/my-urashima.k4.yml": "d5701a01f4051085a7c1770b322efda451b572734f1311f4eb5f11928cd387b9"
   },
   "files": {
     "card-scenes.gif": "76e1612dff8729028b2f6f24fc3d791c48a98399740738c2382a32c35084e982",
