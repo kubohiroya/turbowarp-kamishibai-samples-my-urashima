@@ -34,5 +34,11 @@
     "ref": "legacy/pages-app-4.0.86-77aebad",
     "commit": "a77308cc2133c9b3d445a0dcb254840bb6ba863c",
     "edition": "editions/app-4.0.86-77aebad"
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima.git",
+    "ref": "legacy/pages-app-4.0.88-141780d",
+    "commit": "449694c7f86d1825b6abdd8f2669175a6bed70a6",
+    "edition": "editions/app-4.0.88-141780d"
   }
 ]
