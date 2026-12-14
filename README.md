@@ -16,3 +16,5 @@ node scripts/stage-pages.ts
 ```
 
 成果物は `dist/stories/my-urashima/` に生成します。GitHub Pages には `dist/pages/` の版付き配布先を公開します。
+
+版をまたいで変わらない固定 URL として `/latest/` も公開します。`/latest/` は現行版の作品フォルダーの写しで、`/latest/my-urashima-4.0.sb3` と、その生成記録（lock・manifest）、記録が指す Web 版を同じ相対パスで置きます。`/latest/` を開くと作品ページへ移ります。ビルドは、生成記録の版とハッシュが `/latest/` の SB3 と Web 版に一致しないと失敗します。

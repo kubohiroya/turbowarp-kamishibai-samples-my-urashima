@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {publishLatestPages} from './latest-pages.ts';
 import {retainPreviousPages} from './retain-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
@@ -56,3 +57,4 @@ await writeFile(path.join(pages, '.nojekyll'), '');
 await writeFile(path.join(pages, 'index.html'), details);
 
 await retainPreviousPages(projectRoot, pages);
+await publishLatestPages(pages, publication.edition, ['my-urashima-4.0.sb3'], '私の浦島の作品ページを開く');
