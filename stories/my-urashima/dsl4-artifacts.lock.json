@@ -3,22 +3,22 @@
     {
       "poseCount": 2,
       "path": "my-urashima-2-poses-blocks-4.0.sb3",
-      "size": 11147499,
-      "sha256": "2282200bf42871a234d21e782829fb0293c6ea4b3509aa189976b350794141f1",
+      "size": 11148206,
+      "sha256": "38c858ce385f893eaec8d0d9e4037f29361621ad75df1ac9c2fb37c7a7c3d772",
       "sourceSha256": "45948879676b85ed1bc3dc851adf3fbe20020b4894574b44d089d8dcc831f88c"
     },
     {
       "poseCount": 3,
       "path": "my-urashima-3-poses-blocks-4.0.sb3",
-      "size": 11147618,
-      "sha256": "cee2d6039f82c97d9a04519a0b1e727fda5cda4bccd1fd74db4fc149fa1a8bb4",
+      "size": 11148307,
+      "sha256": "31adc3f18afbeb617f95c18500f99a8b1b3915454f5bf324a962a967ebad1fb6",
       "sourceSha256": "1bbc93b716d56a6ef39ccb5da2976c25c67e423c8e6d6265316bbe12ca2a0ec2"
     },
     {
       "poseCount": 4,
       "path": "my-urashima-4-poses-blocks-4.0.sb3",
-      "size": 11147739,
-      "sha256": "e7b7e3905b3928d3e330acf347358550b215fb83a24e133c1dda10d1256de672",
+      "size": 11148428,
+      "sha256": "34aa8adf593cda4c756733f5e29d48e1a6ec3f67d24dab14667fbbf5ebda0fe2",
       "sourceSha256": "f150a0670eaf198aa493a80e0b4d75330cf14933ad4831335dbd6a2c08912e80"
     }
   ],
@@ -39,8 +39,8 @@
   },
   "blocksOutput": {
     "path": "my-urashima-blocks-4.0.sb3",
-    "size": 11147036,
-    "sha256": "d9e0388bd1785138db30e4c20c3d0ef274b63dbda3381bea447bf0bb941f1495",
+    "size": 11147779,
+    "sha256": "d549072ad4ba731cb90301b71c4cf60679cd835fa46e5ed9f6ffa3164b623d0d",
     "archiveEntryCount": 48,
     "targetNames": [
       "Stage",
@@ -57,14 +57,14 @@
     "input": {
       "profile": "dsl4-workshop",
       "path": "my-urashima-blocks-4.0.sb3",
-      "size": 11147036,
-      "sha256": "d9e0388bd1785138db30e4c20c3d0ef274b63dbda3381bea447bf0bb941f1495"
+      "size": 11147779,
+      "sha256": "d549072ad4ba731cb90301b71c4cf60679cd835fa46e5ed9f6ffa3164b623d0d"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 21314483,
-      "sha256": "b0fdcc9094953eeea89778dc70f582760d1ec7a2dd7ce30bbf31ee248d635cb1"
+      "size": 21315418,
+      "sha256": "292e3bea478e0d42397b4b275a99608b455249e2f34686689309912e813e276b"
     },
     "packager": {
       "package": "@turbowarp/packager",

@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {mkdir, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+
 import {parse, stringify} from 'yaml';
 
 import type {Dsl4Story} from './dsl4.ts';
@@ -42,6 +45,41 @@ export function createMyUrashimaDialogueSource(source: string): string {
   }
   apply(story.scenes);
   return stringify(story, {lineWidth: 0});
+}
+
+/**
+ * Write a block-build source as an entry document that includes one document per scene.
+ *
+ * The workshop keeps one YAML file for participants, but the block editions get one Stage script
+ * per scene instead of a single script holding the whole story. Scene keys are kept as they are;
+ * only the module filenames are derived from them.
+ */
+export async function writeMyUrashimaSceneModules(
+  source: string,
+  directory: string,
+  entryFile: string,
+): Promise<string> {
+  const {scenes, include, ...definitions} = parse(source) as Dsl4Story & {include?: unknown};
+  assert(scenes && Object.keys(scenes).length > 0, 'The block source needs scenes.');
+  assert.equal(include, undefined, 'The block source must be the composed single-file story.');
+  const modules = Object.entries(scenes).map(([scene, actions]) => {
+    const slug = scene.toLowerCase().replace(/\s+/gu, '-');
+    assert.match(slug, /^[a-z0-9][a-z0-9-]*$/u, `Unsafe scene module name for ${scene}.`);
+    return [`scene-${slug}.k4.yml`, {scenes: {[scene]: actions}}] as const;
+  });
+  const filenames = modules.map(([filename]) => filename);
+  assert.equal(new Set(filenames).size, filenames.length, 'Scene module names must be unique.');
+  assert(!filenames.includes(entryFile), 'A scene module must not replace the entry document.');
+  await mkdir(directory, {recursive: true});
+  await Promise.all([
+    writeFile(
+      path.join(directory, entryFile),
+      stringify({...definitions, include: filenames}, {lineWidth: 0}),
+    ),
+    ...modules.map(([filename, module]) =>
+      writeFile(path.join(directory, filename), stringify(module, {lineWidth: 0}))),
+  ]);
+  return path.join(directory, entryFile);
 }
 
 /** Enable one existing workshop choice without introducing a second script template. */
