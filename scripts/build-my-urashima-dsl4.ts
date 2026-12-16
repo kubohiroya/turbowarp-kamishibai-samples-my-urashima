@@ -21,7 +21,9 @@ import {
   type BlockAuthoringIdentity,
 } from './block-authoring-builder.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
-import {buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord} from './build-my-urashima-workshop-blocks.ts';
+import {
+  attachConfigurationDeclarations, buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord,
+} from './build-my-urashima-workshop-blocks.ts';
 import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames, writeMyUrashimaSceneModules} from './my-urashima-workshop.ts';
 import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
@@ -288,7 +290,9 @@ export async function buildMyUrashimaDsl4({
     );
     if (authored.error) throw authored.error;
     assert.equal(authored.status, 0, authored.stdout + authored.stderr);
+    await attachConfigurationDeclarations(blockInputPath, blockAuthoring.root);
     await simplifyPublishedDsl4Blocks(blockInputPath, blockAuthoring.root, blockAuthoring.identity.sourceSections ?? false, path.dirname(sourcePath));
+    await attachConfigurationDeclarations(blockInputPath, blockAuthoring.root);
     const legacyBlocksBytes = await canonicalizeSb3(
       blockInputPath,
       path.join(temporaryDirectory, 'block-source-canonical'),

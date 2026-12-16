@@ -4,11 +4,12 @@ import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFile, writeFile} from 'node:fs/promises';
+import {copyFile, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
-import {strFromU8, unzipSync} from 'fflate';
+import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {parse} from 'yaml';
 
 import {
@@ -27,6 +28,23 @@ export interface WorkshopBlockRecord extends DependencyRecord {
   sourceSha256: string;
 }
 const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
+
+/**
+ * Keep each document's declarations (assets) in that document's own script.
+ *
+ * The authoring CLI writes them as separate configuration hats, which the legacy reader collects
+ * into the entry. The App helper attaches them to their documents, as the tekona build does.
+ */
+export async function attachConfigurationDeclarations(sb3Path: string, appRoot: string): Promise<void> {
+  const {mergeKamishibaiConfigurationDeclarations} = await import(pathToFileURL(
+    path.join(appRoot, 'dist/dsl4/embedded-yaml-include-views.js'),
+  ).href);
+  const archive = unzipSync(await readFile(sb3Path));
+  archive['project.json'] = strToU8(JSON.stringify(
+    mergeKamishibaiConfigurationDeclarations(JSON.parse(strFromU8(archive['project.json']!))),
+  ));
+  await writeFile(sb3Path, zipSync(archive, {mtime: new Date(1980, 0, 1)}));
+}
 
 /** Build the bundled image payloads with the same release that authors the blocks. */
 export function buildMyUrashimaDialogueBase(cli: string, sourcePath: string, basePath: string, output: string) {
@@ -91,8 +109,10 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     ], {cwd: options.authoring.root, encoding: 'utf8'});
     if (authored.error) throw authored.error;
     assert.equal(authored.status, 0, authored.stdout + authored.stderr);
+    await attachConfigurationDeclarations(authoredPath, options.authoring.root);
     const imported = prefix + '-source';
     await simplifyPublishedDsl4Blocks(authoredPath, options.authoring.root, options.authoring.authorOptions[options.authoring.authorOptions.indexOf('--block-sections') + 1] === 'true', path.dirname(sourcePath));
+    await attachConfigurationDeclarations(authoredPath, options.authoring.root);
     await importSb3({inputPath: authoredPath, outputDirectory: imported});
     await options.authoring.refreshRuntime?.(imported);
     const first = await createDeterministicSb3(imported);
