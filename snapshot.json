@@ -1,0 +1,117 @@
+{
+  "edition": "editions/app-4.0.88-7186858",
+  "files": {
+    "LICENSE": {
+      "size": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    "README.md": {
+      "size": 10958,
+      "sha256": "e364f871455f0a2e780c817fc051e23782923ef371861c7f4833b08e7e85c302"
+    },
+    "artifacts.lock.json": {
+      "size": 2662,
+      "sha256": "e9e9f2910cfac09cba9d29b5bc7a52f8cf638b02bd33a7e6a00674aad3741d9b"
+    },
+    "assets/Princess-720.png": {
+      "size": 92889,
+      "sha256": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178"
+    },
+    "card-scenes.gif": {
+      "size": 96518,
+      "sha256": "1b33afc41316e906fafa8a97d8ff32e155e2cf06d7689a5b9c104c1e76f0c83d"
+    },
+    "card-scenes/01.webp": {
+      "size": 86352,
+      "sha256": "c0794984e3f8034ddeb4aedfbd83cfbf1ce9be8203ad8220ef41598fb107103e"
+    },
+    "card-scenes/02.webp": {
+      "size": 94400,
+      "sha256": "3516da92d36753c44c837fcbd36d45b0b795702461fda392a291e8af1f197827"
+    },
+    "card-scenes/03.webp": {
+      "size": 157440,
+      "sha256": "769042e304dff8f433d95d8d0ccfb758482e660e18e9e2caacd135757ce214e2"
+    },
+    "card-scenes/04.webp": {
+      "size": 150396,
+      "sha256": "fb7ac92cb00ee84f2946ad3114fe7e08c523a9b498dac953ecfd45079d827c10"
+    },
+    "dsl4-artifacts.lock.json": {
+      "size": 19685,
+      "sha256": "25059a40489733445fb4d6f2c20a51f5f90a698793dd4c5e86453f0a5671cea4"
+    },
+    "dsl4-manifest.json": {
+      "size": 22283,
+      "sha256": "4c614934797cb20cd7a7bf40085fdd8c6ca7aaf2d640a73a6abed5c10211c2c6"
+    },
+    "dsl4-web-artifacts.lock.json": {
+      "size": 2264,
+      "sha256": "ae66c65e52c42640908021a6f332092ad64883edd5a8c8ac31064daf13fdb6cf"
+    },
+    "index.html": {
+      "size": 5855,
+      "sha256": "38c4343d0dc87aa2446b5f3936e86b5510f6a1e7319172fe12b3dee76f5bbf98"
+    },
+    "my-urashima-2-poses-blocks-4.0.sb3": {
+      "size": 11148206,
+      "sha256": "38c858ce385f893eaec8d0d9e4037f29361621ad75df1ac9c2fb37c7a7c3d772"
+    },
+    "my-urashima-3-poses-blocks-4.0.sb3": {
+      "size": 11148307,
+      "sha256": "31adc3f18afbeb617f95c18500f99a8b1b3915454f5bf324a962a967ebad1fb6"
+    },
+    "my-urashima-4-poses-blocks-4.0.sb3": {
+      "size": 11148428,
+      "sha256": "34aa8adf593cda4c756733f5e29d48e1a6ec3f67d24dab14667fbbf5ebda0fe2"
+    },
+    "my-urashima-4.0.sb3": {
+      "size": 11116723,
+      "sha256": "eea056b9097ae9c5d5da6ab20354495b4439b7668336022d9cff51f21bf022ff"
+    },
+    "my-urashima-blocks-4.0.sb3": {
+      "size": 11147779,
+      "sha256": "d549072ad4ba731cb90301b71c4cf60679cd835fa46e5ed9f6ffa3164b623d0d"
+    },
+    "my-urashima.k4.yml": {
+      "size": 14890,
+      "sha256": "60d0e04d97bf30165b5b2ed7b7fa760c999a15bfe2c46ec5006697a36609efa5"
+    },
+    "my-urashima.manifest.json": {
+      "size": 30169,
+      "sha256": "c47a11955b30175f8906b844cac1625340f38f42f369af7f187a9595807eec4d"
+    },
+    "my-urashima.sb3": {
+      "size": 9883526,
+      "sha256": "acb5a3e922ee99e4f44c630485c18f60028a91107ed67e0ea8caa8a0a6fdbf8a"
+    },
+    "my-urashima.txt": {
+      "size": 8522,
+      "sha256": "c0f4e2b284df744f8e55fc01197cd19db45780400c8dcc824f300b7390d4129b"
+    },
+    "project-assets-dsl4.yml": {
+      "size": 10410,
+      "sha256": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020"
+    },
+    "project-assets.yml": {
+      "size": 428,
+      "sha256": "72b55d5fb150133e3261d55cbcc056df3a5abe4df8c6d34cf20983bc13416600"
+    },
+    "publication.json": {
+      "size": 378,
+      "sha256": "b5926e74b526baa36620a6db3695813b1b6931e8210b5e63981e26afbc888330"
+    },
+    "sample.config.json": {
+      "size": 3387,
+      "sha256": "9348f5fbe2f87b4c646673c63b604a85323c48b088838e0812afb728bcae099a"
+    },
+    "web-4.0/index.html": {
+      "size": 21278226,
+      "sha256": "8cfbd23144bd5d103dded52cdcdfa3e899fc19aab440580f57e962290c636720"
+    },
+    "web-blocks-4.0/index.html": {
+      "size": 21315418,
+      "sha256": "292e3bea478e0d42397b4b275a99608b455249e2f34686689309912e813e276b"
+    }
+  }
+}
