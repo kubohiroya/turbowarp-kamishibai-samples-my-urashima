@@ -14,26 +14,27 @@
 
 作品一覧の「再生」は台本と▼を同梱したDSL 4.0 Web版を開きます。吹き出しの文字送り中はクリック・タップかEnterで全文を表示し、文末の▼が点滅したら同じ操作で先に進めます。自分で編集したYAMLを試すときは、作品詳細の外部台本用Web版を使います。
 
-SB3の展開ソース化、`--project-assets project-assets.yml`によるPrincessスプライトの追加、決定的再構築には、npmの厳密バージョン`@kubohiroya/sb3-toolchain@0.8.0`を使用します。最終SB3も同じツールチェインで再構築したバイト列と一致することを生成時に検証します。利用側スクリプトがScratch JSONやZIP entryを直接編集する経路はありません。
+SB3の展開ソース化、`--project-assets project-assets.yml`によるPrincessスプライトの追加、決定的再構築には、`package.json`で指定した`@kubohiroya/sb3-toolchain`を使用します（使った版は各ロックの`sb3Toolchain`に記録します）。最終SB3も同じツールチェインで再構築したバイト列と一致することを生成時に検証します。利用側スクリプトがScratch JSONやZIP entryを直接編集する経路はありません。
 
-親入力や設定を意図的に変更した場合は、リポジトリルートで次の唯一の更新コマンドを実行し、チェックイン済み成果物とロックを更新します。
+親入力や設定、依存（`sb3-toolchain`など）を変更した場合は、リポジトリルートで次の更新コマンドを実行し、チェックイン済み成果物と全ロック（`artifacts.lock.json`・`dsl4-artifacts.lock.json`・`dsl4-web-artifacts.lock.json`）を更新します。
 
 ```bash
-pnpm update:my-urashima
+pnpm update:artifacts
 ```
+
+従来版（`artifacts.lock.json`）だけを更新するときは`pnpm update:my-urashima`を使用します。
 
 通常の`pnpm build`は同じ成果物を一時生成し、チェックイン済みSB3・台本・ロックとの一致を検証します。
 
 DSL 4.0版では、`project-assets-dsl4.yml`が浦島太郎の背景、音声、Urashima／Turtle／Princess／Fish／Narrationの各targetを宣言します。Princess targetは、元のワークショップ画像を360×360の論理サイズへ正規化した`assets/Princess-720.png`だけをコスチュームとして持ちます。`my-urashima.k4.yml`はSB3へ埋め込まず、タイトル画面からメニューへ進み、「ファイルを開く」またはドラッグ＆ドロップで読み込む構成です。Web版でも`.k4.yml`／`.k4.yaml`／`.yml`／`.yaml`を選択できます。
 
-DSL 4.0成果物だけを更新するときは次を使用します。
+DSL 4.0成果物（Web版のロックを含む）だけを更新するときは次を使用します。
 
 ```bash
-pnpm update:my-urashima-dsl4
-pnpm update:dsl4-web-artifacts
+pnpm update:dsl4
 ```
 
-浦島太郎を含むDSL 4.0成果物を一括更新する正規コマンドは`pnpm update:dsl4-artifacts`です。通常の`pnpm build`では`my-urashima-4.0.sb3`と`web-4.0/index.html`を空の`dist/`へ自動生成し、`dsl4-artifacts.lock.json`と`dsl4-web-artifacts.lock.json`のサイズ・SHA-256に一致することを確認します。実ブラウザ検証では、タイトルからメニューへの遷移、未読込時の「もう一度」無効化、YAMLファイル選択、選択後の物語開始まで確認します。
+通常の`pnpm build`では`my-urashima-4.0.sb3`と`web-4.0/index.html`を空の`dist/`へ自動生成し、`dsl4-artifacts.lock.json`と`dsl4-web-artifacts.lock.json`のサイズ・SHA-256に一致することを確認します。実ブラウザ検証では、タイトルからメニューへの遷移、未読込時の「もう一度」無効化、YAMLファイル選択、選択後の物語開始まで確認します。
 
 DSL 4.0 Web版だけを一時停止するときは、`sample.config.json`の`dsl4.web.enabled`を`false`にして再ビルドします。Web HTMLは生成されず、作品一覧と詳細画面は「準備中」表示へ戻ります。`dsl4-web-artifacts.lock.json`は保持されるため、`true`へ戻すと同じ成果物を再検証して公開できます。
 
@@ -68,7 +69,7 @@ DSL 3.2にだけ存在する引数やアクションは、現行DSL 4.0のcore a
 ステージの専用定義ブロックの白い書類アイコンからフォームを開きます。
 編集後はファイルメニューからSB3をコンピューターへ保存してください。
 
-生成は`pnpm update:my-urashima-dsl4`、通常の検証・配布は`pnpm build`で行います。
+生成は`pnpm update:dsl4`、通常の検証・配布は`pnpm build`で行います。
 CLIの固定commitと出力ハッシュを`dsl4-artifacts.lock.json`へ記録し、`pnpm verify`では
 ブロックから書き戻したYAMLと正本の意味が一致することを確認します。
 ブロック版（ポーズ数別の3版を含む）は、1本のスクリプトが長くなりすぎないよう、生成時に台本を
@@ -92,7 +93,7 @@ YAMLのコメントと書式はブロックへ引き継ぎません。行頭の`
 モデルのラベルもp1、p2…にそろえます。モデルURLの変更先は従来と同じPoseModel2です。
 既存のYAML版・作業用SB3と、初期状態のブロック版は引き続き提供します。
 
-`pnpm update:my-urashima-dsl4`と`pnpm build`で同じ3版を再生成します。
+`pnpm update:dsl4`と`pnpm build`で同じ3版を再生成します。
 各版のポーズ数・入力YAMLのSHA-256・出力サイズ・SHA-256は`workshopBlocks`としてロックします。
 切り戻しは、この3版と生成・表示・検証の追加をまとめてrevertしてPagesを再公開します。
 
