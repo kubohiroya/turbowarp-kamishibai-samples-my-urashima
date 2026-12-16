@@ -22,7 +22,7 @@ import {
 } from './block-authoring-builder.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord} from './build-my-urashima-workshop-blocks.ts';
-import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames} from './my-urashima-workshop.ts';
+import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames, writeMyUrashimaSceneModules} from './my-urashima-workshop.ts';
 import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
 import {assertSameBytes} from './same-bytes.ts';
@@ -264,9 +264,9 @@ export async function buildMyUrashimaDsl4({
     assert(config.blocksOutput, 'The workshop block source output must be configured.');
     const source = await readFile(sourcePath, 'utf8');
     const dialogueSource = createMyUrashimaDialogueSource(source);
-    const dialogueSourcePath = path.join(temporaryDirectory, path.basename(sourcePath));
-    await Promise.all([
-      writeFile(dialogueSourcePath, dialogueSource),
+    // One Stage script per scene: the entry includes a document for each scene.
+    const [dialogueSourcePath] = await Promise.all([
+      writeMyUrashimaSceneModules(dialogueSource, temporaryDirectory, path.basename(sourcePath)),
       ...myUrashimaDialogueFrames.map((name) =>
         copyFile(path.join(storyDirectory, name), path.join(temporaryDirectory, name))),
     ]);

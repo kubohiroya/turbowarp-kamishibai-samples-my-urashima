@@ -3,24 +3,68 @@
   "generator": "TurboWarp Plus editor workspace.cleanUp()",
   "scripts": {
     "dsl4SourceHat": {
-      "x": 1758,
+      "x": 48,
+      "y": 736
+    },
+    "dsl4SourceHat1": {
+      "x": 48,
+      "y": 5400
+    },
+    "dsl4SourceHat10": {
+      "x": 2154,
       "y": 64
+    },
+    "dsl4SourceHat11": {
+      "x": 2154,
+      "y": 672
+    },
+    "dsl4SourceHat2": {
+      "x": 48,
+      "y": 5952
+    },
+    "dsl4SourceHat3": {
+      "x": 1101,
+      "y": 64
+    },
+    "dsl4SourceHat4": {
+      "x": 1101,
+      "y": 1376
+    },
+    "dsl4SourceHat5": {
+      "x": 1101,
+      "y": 2968
+    },
+    "dsl4SourceHat6": {
+      "x": 1101,
+      "y": 4448
+    },
+    "dsl4SourceHat7": {
+      "x": 1101,
+      "y": 5560
+    },
+    "dsl4SourceHat8": {
+      "x": 1101,
+      "y": 6368
+    },
+    "dsl4SourceHat9": {
+      "x": 1101,
+      "y": 7512
     },
     "embedded-yaml-root": {
       "x": 48,
       "y": 64
     },
     "kamishibaiReturnToTitleHat": {
-      "x": 1312,
-      "y": 64
+      "x": 48,
+      "y": 552
     },
     "titleFlag": {
-      "x": 724,
-      "y": 64
+      "x": 48,
+      "y": 184
     },
     "titleStageClick": {
-      "x": 1018,
-      "y": 64
+      "x": 48,
+      "y": 368
     }
   },
   "comments": {}

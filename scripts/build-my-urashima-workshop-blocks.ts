@@ -4,14 +4,17 @@ import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {writeFile} from 'node:fs/promises';
+import {copyFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
-import {createMyUrashimaDialogueSource, createMyUrashimaPoseVariant, workshopPoseCounts} from './my-urashima-workshop.ts';
+import {
+  createMyUrashimaDialogueSource, createMyUrashimaPoseVariant, myUrashimaDialogueFrames, workshopPoseCounts,
+  writeMyUrashimaSceneModules,
+} from './my-urashima-workshop.ts';
 import type {WorkshopPoseCount} from './my-urashima-workshop.ts';
 import type {DependencyRecord, ProjectAssetSpecification} from './story-config.ts';
 import type {ScratchProject} from './scratch.ts';
@@ -55,8 +58,12 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
   for (const poseCount of workshopPoseCounts) {
     const source = createMyUrashimaDialogueSource(createMyUrashimaPoseVariant(options.source, poseCount));
     const prefix = path.join(options.temporaryDirectory, `poses-${poseCount}`);
-    const sourcePath = prefix + '.k4.yml';
-    await writeFile(sourcePath, source);
+    // Each variant gets its own directory so its scene documents do not mix with another's.
+    const sourcePath = await writeMyUrashimaSceneModules(
+      source, prefix + '-story', `my-urashima-${poseCount}-poses.k4.yml`,
+    );
+    await Promise.all(myUrashimaDialogueFrames.map((name) =>
+      copyFile(path.join(options.storyDirectory, name), path.join(path.dirname(sourcePath), name))));
     const poseNames = Array.from({length: poseCount}, (_, i) => `p${i + 1}`);
     const assetsPath = prefix + '-assets.json';
     await writeFile(assetsPath, JSON.stringify({
