@@ -47,12 +47,22 @@ export function createMyUrashimaDialogueSource(source: string): string {
   return stringify(story, {lineWidth: 0});
 }
 
+/** Asset documents of the block editions, one per kind, in a fixed order. */
+const assetModuleNames: Record<string, string> = {
+  backdrop: 'backdrops',
+  costume: 'costumes',
+  image: 'images',
+  sound: 'sounds',
+  recognitionModel: 'recognition-models',
+};
+
 /**
- * Write a block-build source as an entry document that includes one document per scene.
+ * Write a block-build source as an entry document that includes one document per asset kind
+ * and one document per scene.
  *
- * The workshop keeps one YAML file for participants, but the block editions get one Stage script
- * per scene instead of a single script holding the whole story. Scene keys are kept as they are;
- * only the module filenames are derived from them.
+ * The workshop keeps one YAML file for participants, but the block editions get short Stage
+ * scripts (about 50 blocks at most) instead of a single script holding the whole story. Scene keys
+ * and asset ids are kept as they are; only the module filenames are derived from them.
  */
 export async function writeMyUrashimaSceneModules(
   source: string,
@@ -62,14 +72,30 @@ export async function writeMyUrashimaSceneModules(
   const {scenes, include, ...definitions} = parse(source) as Dsl4Story & {include?: unknown};
   assert(scenes && Object.keys(scenes).length > 0, 'The block source needs scenes.');
   assert.equal(include, undefined, 'The block source must be the composed single-file story.');
-  const modules = Object.entries(scenes).map(([scene, actions]) => {
-    const slug = scene.toLowerCase().replace(/\s+/gu, '-');
-    assert.match(slug, /^[a-z0-9][a-z0-9-]*$/u, `Unsafe scene module name for ${scene}.`);
-    return [`scene-${slug}.k4.yml`, {scenes: {[scene]: actions}}] as const;
-  });
+  const assetGroups = new Map<string, Record<string, unknown>>();
+  for (const [id, asset] of Object.entries(definitions.assets ?? {})) {
+    const kind = typeof asset === 'string' ? asset.split(':', 1)[0]! : (asset as {kind: string}).kind;
+    const name = assetModuleNames[kind];
+    assert(name, `Unknown asset kind ${kind} for ${id}.`);
+    const filename = `assets-${name}.k4.yml`;
+    if (!assetGroups.has(filename)) assetGroups.set(filename, {});
+    assetGroups.get(filename)![id] = asset;
+  }
+  delete definitions.assets;
+  const modules = [
+    ...Object.values(assetModuleNames)
+      .map((name) => `assets-${name}.k4.yml`)
+      .filter((filename) => assetGroups.has(filename))
+      .map((filename) => [filename, {assets: assetGroups.get(filename)!}] as const),
+    ...Object.entries(scenes).map(([scene, actions]) => {
+      const slug = scene.toLowerCase().replace(/\s+/gu, '-');
+      assert.match(slug, /^[a-z0-9][a-z0-9-]*$/u, `Unsafe scene module name for ${scene}.`);
+      return [`scene-${slug}.k4.yml`, {scenes: {[scene]: actions}}] as const;
+    }),
+  ];
   const filenames = modules.map(([filename]) => filename);
-  assert.equal(new Set(filenames).size, filenames.length, 'Scene module names must be unique.');
-  assert(!filenames.includes(entryFile), 'A scene module must not replace the entry document.');
+  assert.equal(new Set(filenames).size, filenames.length, 'Module names must be unique.');
+  assert(!filenames.includes(entryFile), 'A module must not replace the entry document.');
   await mkdir(directory, {recursive: true});
   await Promise.all([
     writeFile(
