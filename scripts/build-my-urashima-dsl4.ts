@@ -372,7 +372,7 @@ export async function buildMyUrashimaDsl4({
           assertSameBytes(
             bytes,
             await readFile(outputPath),
-            `${record.path} is stale; run pnpm update:my-urashima-dsl4.`,
+            `${record.path} is stale; run pnpm update:artifacts.`,
           ),
         );
       }
@@ -392,7 +392,7 @@ export async function buildMyUrashimaDsl4({
         assert.deepEqual(
           artifactLock,
           await readJson<MyUrashimaDsl4ArtifactLock>(artifactLockPath),
-          'dsl4-artifacts.lock.json is stale; run pnpm update:my-urashima-dsl4.',
+          'dsl4-artifacts.lock.json is stale; run pnpm update:artifacts.',
         ),
       );
       if (verifyCommittedOutput) {
@@ -400,14 +400,14 @@ export async function buildMyUrashimaDsl4({
           assertSameBytes(
             canonicalBytes,
             await readFile(committedOutputPath),
-            'my-urashima-4.0.sb3 is stale; run pnpm update:my-urashima-dsl4.',
+            'my-urashima-4.0.sb3 is stale; run pnpm update:artifacts.',
           ),
         );
         await requireFresh(async () =>
           assertSameBytes(
             blocksBytes,
             await readFile(blocksOutputPath),
-            'my-urashima-blocks-4.0.sb3 is stale; run pnpm update:my-urashima-dsl4.',
+            'my-urashima-blocks-4.0.sb3 is stale; run pnpm update:artifacts.',
           ),
         );
       }

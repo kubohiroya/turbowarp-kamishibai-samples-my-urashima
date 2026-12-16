@@ -12,6 +12,8 @@
     "fetch:inputs": "node scripts/fetch-release-inputs.ts",
     "build": "node scripts/build-publication.ts",
     "pack:publication": "node scripts/pack-work-publication.ts my-urashima stories/my-urashima dist/stories/my-urashima .tmp/publication",
+    "update:artifacts": "pnpm run update:my-urashima && pnpm run update:dsl4",
+    "update:my-urashima": "node scripts/build-my-urashima.ts --write-lock",
     "update:dsl4": "node scripts/build-my-urashima-dsl4.ts --write-lock",
     "validate:dsl4": "node scripts/validate-my-urashima-dsl4.ts"
   },
@@ -20,8 +22,8 @@
     "fflate": "0.8.3"
   },
   "devDependencies": {
-    "@kubohiroya/sb3-toolchain": "^0.28.0",
-    "@kubohiroya/turbowarp-sb3-save-format": "0.4.0",
+    "@kubohiroya/sb3-toolchain": "^0.35.3",
+    "@kubohiroya/turbowarp-sb3-save-format": "0.8.6",
     "@turbowarp/packager": "3.13.0",
     "playwright": "1.65.1",
     "yaml": "2.9.1"

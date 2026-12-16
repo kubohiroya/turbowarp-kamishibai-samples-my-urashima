@@ -330,7 +330,11 @@ export interface BuildMyUrashimaResult {
 
 export async function buildMyUrashima(
   outputDirectory: string,
-  {scriptDate, verifyArtifacts = true}: {scriptDate?: string; verifyArtifacts?: boolean} = {},
+  {
+    scriptDate,
+    verifyArtifacts = true,
+    writeArtifacts = false,
+  }: {scriptDate?: string; verifyArtifacts?: boolean; writeArtifacts?: boolean} = {},
 ): Promise<BuildMyUrashimaResult> {
   const {
     allowedAssetRoots,
@@ -345,7 +349,8 @@ export async function buildMyUrashima(
     projectAssetsPath,
     source: rawSource,
   } = await deriveMyUrashimaSourceContext();
-  const expectedLock = verifyArtifacts
+  // Writing keeps the recorded story date, so a toolchain update does not move it.
+  const expectedLock = verifyArtifacts || writeArtifacts
     ? await readJson<ArtifactsLock>(path.join(storyDirectory, config.artifactsLock))
     : undefined;
   const effectiveDate = scriptDate ?? expectedLock?.storyDate?.value;
@@ -398,19 +403,32 @@ export async function buildMyUrashima(
     ]);
     inspectMyUrashima(sb3Bytes, script);
 
-    if (verifyArtifacts) {
+    if (writeArtifacts) {
+      await Promise.all([
+        writeFile(path.join(storyDirectory, result.manifest.outputs.sb3.filename), sb3Bytes),
+        writeFile(path.join(storyDirectory, result.manifest.outputs.script.filename), script),
+        writeFile(
+          path.join(storyDirectory, config.artifactsLock),
+          `${JSON.stringify(artifactLock, null, 2)}\n`,
+        ),
+      ]);
+    } else if (verifyArtifacts) {
       requireFresh(() =>
-        assert.deepEqual(artifactLock, expectedLock, 'my-urashima artifacts differ from lock.'),
+        assert.deepEqual(
+          artifactLock,
+          expectedLock,
+          'my-urashima artifacts differ from lock; run pnpm update:artifacts.',
+        ),
       );
       const [checkedSb3, checkedScript] = await Promise.all([
         readFile(path.join(storyDirectory, result.manifest.outputs.sb3.filename)),
         readFile(path.join(storyDirectory, result.manifest.outputs.script.filename), 'utf8'),
       ]);
       requireFresh(() =>
-        assert.equal(sb3Bytes.equals(checkedSb3), true, 'Checked-in my-urashima.sb3 is stale.'),
+        assert.equal(sb3Bytes.equals(checkedSb3), true, 'Checked-in my-urashima.sb3 is stale; run pnpm update:artifacts.'),
       );
       requireFresh(() =>
-        assert.equal(script, checkedScript, 'Checked-in my-urashima.txt is stale.'),
+        assert.equal(script, checkedScript, 'Checked-in my-urashima.txt is stale; run pnpm update:artifacts.'),
       );
     }
     return {artifactLock, config, result};
@@ -467,4 +485,18 @@ export async function verifyMyUrashimaOutput(
   );
   inspectMyUrashima(sb3Bytes, script);
   return {artifactLock, manifest, sb3Bytes, script};
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const writeArtifacts = process.argv.includes('--write-lock');
+  const outputDirectory = await mkdtemp(path.join(tmpdir(), 'my-urashima-output-'));
+  try {
+    const {artifactLock} = await buildMyUrashima(outputDirectory, {writeArtifacts});
+    process.stdout.write(
+      `${writeArtifacts ? 'Wrote' : 'Verified'} ${artifactLock.output.sb3.filename} ` +
+        `(${artifactLock.output.sb3.size} bytes, sha256 ${artifactLock.output.sb3.sha256}).\n`,
+    );
+  } finally {
+    await rm(outputDirectory, {recursive: true, force: true});
+  }
 }
