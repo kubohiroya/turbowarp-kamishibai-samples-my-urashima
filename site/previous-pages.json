@@ -106,5 +106,12 @@
       "sha256": "d873b803e5e97a2efbd30b3e4a750dffd77b5d737c886a1256c4376d1fe56692",
       "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima/releases/download/pages-20261217-e50eb305/pages-app-4.0.88-7186858.zip"
     }
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima.git",
+    "ref": "legacy/pages-app-4.0.88-1961b2b",
+    "commit": "8dff4274c264c4e963ac3ae332be02c966833d2f",
+    "edition": "editions/app-4.0.88-1961b2b",
+    "retainUrl": true
   }
 ]
