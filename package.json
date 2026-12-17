@@ -15,7 +15,9 @@
     "update:artifacts": "pnpm run update:my-urashima && pnpm run update:dsl4",
     "update:my-urashima": "node scripts/build-my-urashima.ts --write-lock",
     "update:dsl4": "node scripts/build-my-urashima-dsl4.ts --write-lock",
-    "validate:dsl4": "node scripts/validate-my-urashima-dsl4.ts"
+    "validate:dsl4": "node scripts/validate-my-urashima-dsl4.ts",
+    "previous-pages:status": "node scripts/previous-pages.ts status",
+    "previous-pages:publish": "node scripts/previous-pages.ts publish"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "3.2.5",
