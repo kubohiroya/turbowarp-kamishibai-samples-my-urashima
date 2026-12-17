@@ -112,6 +112,12 @@
     "ref": "legacy/pages-app-4.0.88-1961b2b",
     "commit": "8dff4274c264c4e963ac3ae332be02c966833d2f",
     "edition": "editions/app-4.0.88-1961b2b",
-    "retainUrl": true
+    "retainUrl": true,
+    "archive": {
+      "name": "pages-app-4.0.88-1961b2b.zip",
+      "size": 93819142,
+      "sha256": "fa0be410c3802d5bd48e9635fa7a53a0860aec99c3fdf13fe87f1f93075205f3",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima/releases/download/pages-20261217-9a295980/pages-app-4.0.88-1961b2b.zip"
+    }
   }
 ]
