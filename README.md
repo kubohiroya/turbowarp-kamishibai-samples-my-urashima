@@ -10,7 +10,7 @@ TurboWarp 紙芝居の公式サンプルです。DSL 3.2、DSL 4.0、2・3・4�
 
 **公開方式**：GitHub Actions（`.github/workflows/verify.yml`）が、`main` へのマージ時にビルド・検証して GitHub Pages へ自動公開します。`gh-pages` ブランチは使いません。方式の選び方はカタログの[公開方式の方針](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/main/AGENTS.md#作品リポジトリのpages公開方式)に従います。
 
-過去の公開版は、`legacy/pages-<版ID>` ブランチに残した公開時のスナップショットを `pnpm previous-pages:publish` で ZIP にし、GitHub Release（`pages-<日付>-<ハッシュ>`）に保存します。Pages には現行版と、各公開版の案内ページとメタデータ（`/<版ID>/`・`/<版ID>/metadata.json`）だけを配信し、旧版の URL は案内ページへ転送します。
+過去の公開版は、`legacy/pages-<版ID>` ブランチに残した公開時のスナップショットを `pnpm previous-pages:publish` で ZIP にし、GitHub Release（`pages-<日付>-<ハッシュ>`）に保存します。Pages には現行版と `latest/`、各公開版の案内ページとメタデータ（`/<版ID>/`・`/<版ID>/metadata.json`）だけを配信し、旧版の URL は案内ページへ転送します。ただし、docs の教材・ガイドやサンプル集のカタログが直接参照している版は、`site/previous-pages.json` の `retainUrl` で Pages に残します。
 
 ## ビルド
 
