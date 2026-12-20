@@ -25,4 +25,16 @@ node scripts/stage-pages.ts
 
 成果物は `dist/stories/my-urashima/` に生成します。GitHub Pages には `dist/pages/` の版付き配布先を公開します。
 
-版をまたいで変わらない固定 URL として `/latest/` も公開します。`/latest/` は現行版の作品フォルダーの写しで、`/latest/my-urashima-4.0.sb3` と、その生成記録（lock・manifest）、記録が指す Web 版を同じ相対パスで置きます。`/latest/` を開くと作品ページへ移ります。ビルドは、生成記録の版とハッシュが `/latest/` の SB3 と Web 版に一致しないと失敗します。
+版をまたいで変わらない固定 URL として `/latest/` も公開します。`/latest/` は現行版の配布用フォルダーで、`/latest/my-urashima-4.0.sb3` と、その生成記録（lock・manifest）、記録が指す Web 版を同じ相対パスで置きます。`/latest/` を開くと作品ページへ移ります。ビルドは、生成記録の版とハッシュが `/latest/` の SB3 と Web 版に一致しないと失敗します。
+
+### 作品ごとの版更新
+
+`turbowarp-plus-packages` の作業ディレクトリで次のコマンドを実行すると、対象と配布物を確認できます。変更を適用する場合だけ `--apply` を付けます。
+
+```sh
+npm run pin:kamishibai -- turbowarp-kamishibai-samples-my-urashima --repos-dir ~/Dev --version 4.0.113
+```
+
+`app-release.json` は公開済みの App、`runtime-assets.json` はその版の公式 JS の URL と SHA-256 を記録します。再生成時は対象版の素材を使います。App の新規公開だけで作品の固定記録は更新されません。
+
+配布用 SB3 は版付きの入力を検証した後に作成します。元の版のファイルと Web 版の入力記録は維持し、変換前後のハッシュを `latest/` 内の生成記録の `deliveries` に残します。作品ページのダウンロード・編集リンクは `projects/<SHA-256>/` の配布用ファイルを参照します。対応しないランタイムが見つかった場合は再生成を停止します。
