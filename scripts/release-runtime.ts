@@ -15,13 +15,21 @@ export function pinnedRuntime(version: string, profile: Profile) {
   return spec;
 }
 
+// The App release SB3 embeds the narrative runtime without its capability comments. Only accept
+// the verified byte pairs: each embedded runtime equals its published file minus those lines.
+const verifiedEmbeddedRuntimes = new Map([
+  // App 4.0.103
+  ['84a662387c5557aaa4d3276271de59044cf5400c7b62717326b8ee62ddf24a8b',
+    '6c8e375f627edc85d6b19cf46c56808d38ca25172f052e7d1af0463d8a34c666'],
+  // App 4.0.116
+  ['d6976275e456d1954078324329c225fe9d04af7ae82349a4fffca42085a9226a',
+    'dd2c6efd724b233dcb5638a2ea06ef70afca151d95e8b0e045ce711421ad0961'],
+]);
+
 export function identifyRuntime(version: string, hash: string) {
   for (const profile of Object.keys(assets) as Profile[]) {
     const spec = pinnedRuntime(version, profile);
-    if (spec.sha256 === hash) return spec;
-    // The historical build lacks capability comments. Only accept the verified byte pair.
-    if (hash === '84a662387c5557aaa4d3276271de59044cf5400c7b62717326b8ee62ddf24a8b' &&
-        spec.sha256 === '6c8e375f627edc85d6b19cf46c56808d38ca25172f052e7d1af0463d8a34c666') return spec;
+    if (spec.sha256 === hash || verifiedEmbeddedRuntimes.get(hash) === spec.sha256) return spec;
   }
   throw new Error('Unrecognised App build');
 }

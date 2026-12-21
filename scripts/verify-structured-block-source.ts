@@ -175,11 +175,12 @@ export function verifyStructuredBlockSource(
     entry.blocks?.some((block) => block.opcode === 'useSection'),
   );
   const section = info?.blocks?.find((block) => block.opcode === 'useSection');
+  // App 4.0.105 lists the section block whenever the build enables source sections, as the
+  // legacy authoring extension did, and still lists it for a project that already uses it.
   assert(
-    section && section.hideFromPalette === !(legacy
-      ? buildConfig.blockAuthoring.sourceSections ?? false
-      : project.targets.some(target => Object.values(target.blocks).some(block =>
-          block.opcode === authoringPrefix + 'useSection'))),
+    section && section.hideFromPalette === !((buildConfig.blockAuthoring.sourceSections ?? false) ||
+      (!legacy && project.targets.some(target => Object.values(target.blocks).some(block =>
+        block.opcode === authoringPrefix + 'useSection')))),
     'Source section palette visibility must match the build configuration.',
   );
   assert.equal(section.blockType, 'command');
