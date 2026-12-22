@@ -24,6 +24,9 @@ const verifiedEmbeddedRuntimes = new Map([
   // App 4.0.116
   ['d6976275e456d1954078324329c225fe9d04af7ae82349a4fffca42085a9226a',
     'dd2c6efd724b233dcb5638a2ea06ef70afca151d95e8b0e045ce711421ad0961'],
+  // App 4.0.124
+  ['325583edc0c013c3160cf86bb1791d27558a571f1e5f1c047efc7dc395af5c4c',
+    'c3297782d56ea32228bce7c0f549b931843bace9431e1f7b605e4ff481e924d5'],
 ]);
 
 export function identifyRuntime(version: string, hash: string) {

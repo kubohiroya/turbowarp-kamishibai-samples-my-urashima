@@ -256,6 +256,23 @@ export function verifyStructuredBlockSource(
     return block;
   }
 
+  /**
+   * App 4.0.118 keeps a document's settings and actors under its own settings hat
+   * (`embeddedYamlConfig`, one per document), beside the script hat of that document.
+   */
+  function documentSettings(document: ScratchBlock) {
+    if (!explicitRoot) return;
+    const settings = Object.entries(blocks).filter(([, candidate]) =>
+      candidate.opcode === `${runtimePrefix}embeddedYamlConfig` &&
+      candidate.fields?.DOCUMENT?.[0] === document.fields?.DOCUMENT?.[0]);
+    assert(settings.length <= 1, 'A document must have one settings hat.');
+    for (const [id, hat] of settings) {
+      assert(hat.topLevel === true && hat.parent === null, `Settings hat ${id} must be a top-level hat.`);
+      visited.add(id);
+      declarations(id, hat.next);
+    }
+  }
+
   function declarations(parent: string, id: string | null | undefined, config = false) {
     while (id) {
       const block = connected(id, parent);
@@ -277,6 +294,7 @@ export function verifyStructuredBlockSource(
         assert(moduleId && module?.topLevel && module.parent === null, 'The include must name a document.');
         assert(!visited.has(moduleId), 'Each scene document must be included once.');
         visited.add(moduleId);
+        documentSettings(module);
         declarations(moduleId, module.next);
       } else if (block.opcode === `${authoringPrefix}scene`) {
         assert(!config, 'Scenes must stay under the root script hat.');
@@ -445,7 +463,13 @@ export function verifyStructuredBlockSource(
     visited.add(id);
     declarations(id, config.next, true);
   }
+  documentSettings(hat);
   declarations(hatId, hat.next);
+  for (const [id, block] of Object.entries(blocks)) {
+    if (block.opcode === `${runtimePrefix}embeddedYamlConfig`) {
+      assert(visited.has(id), `Settings hat ${id} must belong to a connected document.`);
+    }
+  }
   for (const [id, block] of Object.entries(blocks)) {
     if (configDefinitionOpcodes.some((opcode) => block.opcode === authoringPrefix + opcode)) {
       assert(visited.has(id), `Configuration definition ${id} must stay connected.`);
