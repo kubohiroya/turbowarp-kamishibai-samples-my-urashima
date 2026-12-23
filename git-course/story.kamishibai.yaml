@@ -1,0 +1,40 @@
+kamishibai: "4.0"
+titleScreen:
+  title: 玉手箱の約束
+  scriptLicense: MPL-2.0
+  credits:
+    - title: Princess（720px に縮小）
+      author: Hiroya Kubo
+      license: CC BY-SA 4.0
+      licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+      source: https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima/blob/7fefccd4f928e2cc6bf775247b7484f04e0bd5c1/resources/20260801/master/Princess.png
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+assets:
+  Princess: costume:Princess
+  Urashima-box-1: costume:Urashima
+  Urashima-open-3: costume:Urashima
+  Dragon Castle: backdrop
+  Beach1: backdrop
+  Gong: sound
+  Ocean Wave: sound
+actors:
+  Princess: Princess
+  Urashima: Urashima-box-1
+scenes:
+  welcome:
+    - stage: Dragon Castle
+    - sound: Gong
+    - Princess.show: {skin: Princess, x: -125, y: -27, scale: 65}
+    - Urashima.show: {skin: Urashima-box-1, x: 120, y: -57, scale: 45}
+    - Princess.say: {text: この箱は開けないでくださいね。, seconds: 3}
+    - Urashima.say: {text: はい、約束します。, seconds: 3}
+    - Princess.setTransparency: 100
+  ending:
+    - stage: Beach1
+    - sound: Ocean Wave
+    - Urashima.say: {text: でも、中には何があるんだろう。, seconds: 3}
+    - Urashima.show: {skin: Urashima-open-3, x: 0, y: -57, scale: 45}
+    - Urashima.say: {text: しまった！　開けちゃった！, seconds: 3}

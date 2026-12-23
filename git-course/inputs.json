@@ -1,0 +1,84 @@
+{
+  "parent": {
+    "repository": "kubohiroya/turbowarp-kamishibai-samples",
+    "commit": "291cec0cd7ee08ebf6d36b6321bb88de746e1ffb"
+  },
+  "myUrashima": {
+    "repository": "kubohiroya/turbowarp-kamishibai-samples-my-urashima",
+    "commit": "7fefccd4f928e2cc6bf775247b7484f04e0bd5c1"
+  },
+  "sources": [
+    {
+      "path": "stories/my-urashima/my-urashima.k4.yml",
+      "sha256": "60d0e04d97bf30165b5b2ed7b7fa760c999a15bfe2c46ec5006697a36609efa5"
+    },
+    {
+      "path": "stories/my-urashima/project-assets-dsl4.yml",
+      "sha256": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020"
+    },
+    {
+      "path": "resources/20260801/master/Princess.png",
+      "sha256": "e9d1857528a619e4a56ebd232fea4767fd6bdd00b20ac67a90c859c6b3598e83"
+    },
+    {
+      "path": "resources/20260801/LICENSES.md",
+      "sha256": "eadeed755d028a08e301ddad25f04e11650ab7275412eeeadc64928000f72f73"
+    },
+    {
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/LICENSES.md",
+      "sha256": "b43b52f070083955e374ca01fc8d6799c22c44c9d9a86ee3b411ec2c0386774d"
+    },
+    {
+      "path": "git-course/story.kamishibai.yaml",
+      "sha256": "0948f844c9719f212393430c574b7434ec7a37d5a1421b67109594ab77dd4cd7"
+    },
+    {
+      "path": "git-course/solution.kamishibai.yaml",
+      "sha256": "bad2e9730c53fb8185a5897ad8023b945ab00fa9ba94f85340bde93001bff2bf"
+    }
+  ],
+  "media": [
+    {
+      "name": "Princess",
+      "license": "CC-BY-SA-4.0",
+      "path": "stories/my-urashima/assets/Princess-720.png",
+      "sha256": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178"
+    },
+    {
+      "name": "Urashima-box-1",
+      "license": "MPL-2.0",
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/f937d1f9c7834e9523c54d4eb501eb34.png",
+      "sha256": "6c7287266f1bc13b681e8c9d584499c3d90cacb3c246658a127f6ca539ecee2b"
+    },
+    {
+      "name": "Urashima-open-3",
+      "license": "MPL-2.0",
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png",
+      "sha256": "f1fc1cc85ae6906be7ca012608271447e72c6f93261e3923680b95e2978688fc"
+    },
+    {
+      "name": "Dragon Castle",
+      "license": "MPL-2.0",
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/cb0680dde39f37183cf6a036c1ba9d84.png",
+      "sha256": "5107c938d825f45d04a37943ae49b3767e6d26e80efc054eb1fe9423dde3ca29"
+    },
+    {
+      "name": "Beach1",
+      "license": "MPL-2.0",
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/eb776c9010f3e8cb37c996ed28ced040.png",
+      "sha256": "d16403cbed2b8d931dd7ad4cf2328cfdc0ad52e7ae888824ba7dd4d128438fe9"
+    },
+    {
+      "name": "Gong",
+      "license": "MPL-2.0",
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3",
+      "sha256": "2694f534a2b8c37747f242b9323ca81942191f2adcd1f5db5a4225b96c3c344a"
+    },
+    {
+      "name": "Ocean Wave",
+      "license": "MPL-2.0",
+      "path": "packages/turbowarp-kamishibai-samples-urashima-4/assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3",
+      "sha256": "905d6f935ea6c48ef58d893115a4bc55c73d051f551f8d9215f74365c1fef4b3"
+    }
+  ]
+}
