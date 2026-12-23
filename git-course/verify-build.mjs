@@ -7,8 +7,9 @@ import {join, resolve} from 'node:path';
 import {unzipSync, zipSync} from 'fflate';
 import {parse} from 'yaml';
 
-const [base, appRoot, output] = process.argv.slice(2);
-assert(base && appRoot, 'Usage: node git-course/verify-build.mjs BASE.sb3 APP_ROOT [NEW.sb3]');
+const [base, appRoot, output, mode = 'plus'] = process.argv.slice(2);
+assert(base && appRoot, 'Usage: node git-course/verify-build.mjs BASE.sb3 APP_ROOT [NEW.sb3] [plus|folder-test]');
+assert(['plus', 'folder-test'].includes(mode));
 const app = resolve(appRoot);
 const version = '4.0.124';
 assert.equal(JSON.parse(readFileSync(join(app, 'package.json'))).version, version);
@@ -18,7 +19,8 @@ assert.equal(sha(bytes), '470acb67ca8f3dd968951e5f497fe5252484afe459f20e215285d4
 const entries = unzipSync(bytes);
 const readProject = files => JSON.parse(Buffer.from(files['project.json']).toString());
 const project = readProject(entries);
-const [extension] = project.turboWarpPlus.extensions;
+const manifest = project.turboWarpPlus;
+const [extension] = manifest.extensions;
 const runtime = readFileSync(join(app, 'dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js'));
 assert.equal(sha(runtime), extension.sha256);
 // The builder checks the local Standard runtime's capabilities. Only the temporary input embeds JS.
@@ -64,7 +66,7 @@ function build(text) {
   execFileSync(process.execPath, [cli, 'build-dsl4', '--project-root', dir, '--base', join(dir, 'base.sb3'),
     '--source', source, '--output', dest, '--channel', 'bundled', '--control-profile', 'production',
     '--distribution-profile', 'source', '--runtime-binding', 'remote-cacheable',
-    '--runtime-version', version, '--replace-existing'], {stdio: 'pipe'});
+    '--runtime-version', version, '--disable-root-binary-entries', '--replace-existing'], {stdio: 'pipe'});
   const result = readFileSync(dest);
   const files = unzipSync(result);
   checkAssets(text, files);
@@ -77,8 +79,24 @@ function build(text) {
   assert.deepEqual(files['tw-plus/workspace.json'], entries['tw-plus/workspace.json']);
   const component = p.extensionStorage[extension.id].components.kubohiroyakamishibairuntime4;
   assert.equal(component.source.text, text);
-  console.log('OK', parse(text).titleScreen.title, Buffer.byteLength(text), sha(result));
-  return result;
+  // A raw runtime contract requires a host adapter. Use the original pinned Plus manifest in Editor.
+  assert.equal(component.assets.formatVersion, 1);
+  assert.equal(p.kamishibaiRuntime.extensionId, extension.id);
+  delete p.kamishibaiRuntime;
+  if (mode === 'plus') {
+    p.turboWarpPlus = manifest;
+  } else {
+    // Compatibility probe only. Legacy extensionURLs does not carry the Plus integrity field.
+    assert.equal(extension.source.url, 'https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@' +
+      version + '/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js');
+    p.extensionURLs[extension.id] = extension.source.url;
+  }
+  files['project.json'] = Buffer.from(JSON.stringify(p));
+  const playable = zipSync(files, {level: 0, mtime: new Date(1980, 0, 1)});
+  const reopened = readProject(unzipSync(playable));
+  assert.deepEqual(reopened, p);
+  console.log('OK', parse(text).titleScreen.title, Buffer.byteLength(text), sha(playable));
+  return playable;
 }
 
 try {
