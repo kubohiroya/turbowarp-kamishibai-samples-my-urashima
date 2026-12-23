@@ -33,3 +33,5 @@ node git-course/verify.mjs /path/to/my-urashima-4.0.sb3
 | Princess | Copyright © 2026 Hiroya Kubo。[原画](../resources/20260801/master/Princess.png) を720pxに縮小した既存画像。[配布元の表示](../resources/20260801/LICENSES.md) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。作者・出典・条件・変更点を表示し、改変画像を同条件で共有する。両台本のタイトルに表示を設定済み |
 
 この表は参照する7素材の範囲。元のSB3を丸ごと配布する場合は未使用素材を含む元の表示を残す。とくに元台本と親側で条件の記載に差がある Guitar Chords2、Medieval1・2、Odesong、Xylo2、および Sewing Machine は短縮版の利用対象外とした。新しい素材は出典・改変許可・再配布条件を確認してから登録する。
+
+教員が [独立した練習リポジトリを準備する手順](TEMPLATE.md) も参照してください。
