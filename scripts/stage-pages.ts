@@ -64,6 +64,6 @@ for (const [page, directory] of [[html, output], [details, pages]] as const) {
 await writeFile(path.join(pages, '.nojekyll'), '');
 await writeFile(path.join(pages, 'index.html'), details);
 
-await publishLatestPages(pages, publication.edition, ['my-urashima-4.0.sb3'], '私の浦島の作品ページを開く', thumbnails.href);
+await publishLatestPages(pages, publication.edition, ['my-urashima-4.0.sb3'], 'my-urashimaの作品ページを開く', thumbnails.href);
 
 await publishLoaderProjects(pages, publication.publicUrl, (await readAppRelease()).version, ['dsl4-artifacts.lock.json', 'artifacts.lock.json']);

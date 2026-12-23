@@ -48,7 +48,7 @@ const files = {
 for (const [file, path] of Object.entries(files)) copyFileSync(join(here, 'template', file), output(path));
 copyFileSync(join(here, '../LICENSE'), output('LICENSE'));
 writeFileSync(output('CREDITS.json'), JSON.stringify({
-  script: '玉手箱の約束 / My-Urashima 改作、MPL-2.0。変更履歴はこのリポジトリを参照。',
+  script: '玉手箱の約束 / my-urashima 改作、MPL-2.0。変更履歴はこのリポジトリを参照。',
   authors: 'Copyright 2026 Hiroya Kubo',
   media: pin.media.map(item => {
     const source = item.name === 'Princess' ? pin.myUrashima : pin.parent;
