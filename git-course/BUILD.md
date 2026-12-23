@@ -18,7 +18,7 @@ node git-course/verify.mjs "$work/lesson.sb3"
 
 入力のSHA-256が変わった場合は検査が停止します。検査値を更新する前に原作の版と利用条件を照合してください。既存の出力ファイルは上書きしません。
 
-公開SB3のリモート拡張をそのままベースにすると、Appの機能判定が `dsl4-runtime-capability` で失敗しました。検査では元の宣言とSHA-256が一致するランタイムを一時入力にだけ埋め込みます。出力は `remote-cacheable` で4.0.124に固定し、組込台本、使用素材、画面設定を読み直します。元のSB3には書き込みません。
+公開SB3のリモート拡張をそのままベースにすると、Appの機能判定が `dsl4-runtime-capability` で失敗しました。検査では元の宣言とSHA-256が一致するランタイムを一時入力にだけ埋め込みます。Appの生成時に `--disable-root-binary-entries` を指定し、素材参照をプロジェクト内に保ちます。既定の出力は元作品のPlus拡張宣言（4.0.124のURLとSHA-256）を保持します。ランタイム本体は配布物に含めません。元のSB3には書き込みません。
 
 ## 結果の読み方
 
@@ -37,6 +37,19 @@ node git-course/verify.mjs "$work/lesson.sb3"
 
 2026年12月23日、Node.js 24.24.0、App 4.0.124、sb3-toolchain 0.35.3で検証しました。Starter PR #34 の比較用に全素材を残した試作版も検査しました。この手順の出力は未使用素材を取り除いた版です。
 
-- 初期版は3,331,213バイト。SHA-256 は `ec3de56a65497a46d5f03c7f33f82a805fe0436fe583abe3e8eafd42160516bb`。
-- 組込台本1,424バイト、画像5点、音声2点。project.json と tw-plus/workspace.json を含む計9項目を再構築後も保持しました。
-- Starterの prepareProjectFolder と sb3-toolchain/browser の unpackSb3 はともに受理し、展開後の検査に合格しました。セリフ変更の差分は project.source.json に現れます。
+| 出力 | 初期版のサイズ | Starter CLI | ブラウザー用API 2種 |
+| --- | ---: | --- | --- |
+| 既定の plus | 3,344,870 B | 9項目保持 | Plus拡張宣言を拒否 |
+| folder-test | 3,344,666 B | 9項目保持 | 展開・検査成功 |
+
+どちらも組込台本1,424バイト、画像5点、音声2点。project.json と tw-plus/workspace.json を含む計9項目を再構築後も保持しました。台本の差分は project.source.json に現れます。初期版のSHA-256は順に `46093cc4ad1851508b652bb6ff52b48709acfa69cba8da0d3cddb9deedc11d6e` と `d8588be113b0540d2c8cce2f2d519ee008054725b8ad9c34539e219a55e221df` です。
+
+### ブラウザー用APIの比較試験
+
+```sh
+node git-course/verify-build.mjs "$work/base.sb3" "$APP_ROOT" "$work/probe.sb3" folder-test
+```
+
+比較専用の出力は同じ固定URLを extensionURLs に記録します。この形式にはPlusのハッシュ照合情報を保持できません。配布には既定の plus を使います。ブラウザー用APIがPlus拡張宣言に対応するまで、CLIによる展開と、Editorからのフォルダ操作を別々に評価してください。
+
+最初の試作ではAppのリモート契約だけを出力すると公開Editorで LOAD_FAILED になりました。拡張だけを載せ替えても、ZIPルートの素材を読むための Packager entry source がなく初期化できません。上記の設定は両方を考慮しています。
