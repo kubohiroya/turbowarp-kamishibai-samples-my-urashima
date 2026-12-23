@@ -1,0 +1,23 @@
+name: 紙芝居の改作
+description: 一つの場面について変更を提案する
+labels: [enhancement]
+body:
+  - type: input
+    id: scene
+    attributes:
+      label: 場面と担当者のGitHub名
+      placeholder: welcome / 脚本担当
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 今の表現と変更のねらい
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 依存する作業・上演での完了条件・レビュー担当
+    validations:
+      required: true
