@@ -16,7 +16,7 @@ const archive = unzipSync(readFileSync(source));
 const project = JSON.parse(Buffer.from(archive['project.json']));
 const runtime = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
 assert.equal(runtime.source.text, read('story.kamishibai.yaml').toString(), 'Use the initial lesson, not an edited student project');
-assert.equal(project.turboWarpPlus.extensions[0].sha256, 'c3297782d56ea32228bce7c0f549b931843bace9431e1f7b605e4ff481e924d5');
+assert.equal(project.turboWarpPlus.extensions[0].sha256, 'f6a7b4213522276cc9e48afbbd1d382c9092ae92b7233c591736c6d3d83acff1');
 const media = project.targets.flatMap(target => target.costumes.concat(target.sounds));
 assert.deepEqual(media.map(m => m.name).sort(), pin.media.map(m => m.name).sort());
 assert.deepEqual(Object.keys(archive).sort(), ['project.json', 'tw-plus/workspace.json', ...media.map(m => m.md5ext)].sort());

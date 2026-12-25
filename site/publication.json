@@ -1,9 +1,9 @@
 {
   "title": "my-urashima",
   "story": "my-urashima",
-  "edition": "editions/app-4.0.124-4d65f6a",
-  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.124-4d65f6a/",
+  "edition": "editions/app-4.0.132-2152d9e",
+  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.132-2152d9e/",
   "samplesSourceCommit": "9b1a5a421eb7ea7acac58d29c62ec20c2b93b0bf",
-  "appVersion": "4.0.124",
-  "workSourceCommit": "4d65f6ad982e45960398c2438ac0ff8365e56ce3"
+  "appVersion": "4.0.132",
+  "workSourceCommit": "2152d9ed0d3d5b2f2adc6c8dfa1c20938b40af4c"
 }
