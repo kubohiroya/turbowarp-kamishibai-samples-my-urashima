@@ -1,0 +1,117 @@
+{
+  "edition": "editions/app-4.0.124-4d65f6a",
+  "files": {
+    "LICENSE": {
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "size": 16726
+    },
+    "README.md": {
+      "sha256": "be837bc00ec5cee5a8458f2e8c6b04dff8fa009d2398dc8fbd72f89ac83be1b7",
+      "size": 11229
+    },
+    "artifacts.lock.json": {
+      "sha256": "eed844889bb2d90679699e12e57970f963ec69b1ab015af9180134eb944d269a",
+      "size": 2662
+    },
+    "assets/Princess-720.png": {
+      "sha256": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178",
+      "size": 92889
+    },
+    "card-scenes/01.webp": {
+      "sha256": "c0794984e3f8034ddeb4aedfbd83cfbf1ce9be8203ad8220ef41598fb107103e",
+      "size": 86352
+    },
+    "card-scenes/02.webp": {
+      "sha256": "3516da92d36753c44c837fcbd36d45b0b795702461fda392a291e8af1f197827",
+      "size": 94400
+    },
+    "card-scenes/03.webp": {
+      "sha256": "769042e304dff8f433d95d8d0ccfb758482e660e18e9e2caacd135757ce214e2",
+      "size": 157440
+    },
+    "card-scenes/04.webp": {
+      "sha256": "fb7ac92cb00ee84f2946ad3114fe7e08c523a9b498dac953ecfd45079d827c10",
+      "size": 150396
+    },
+    "card-scenes.gif": {
+      "sha256": "1b33afc41316e906fafa8a97d8ff32e155e2cf06d7689a5b9c104c1e76f0c83d",
+      "size": 96518
+    },
+    "dsl4-artifacts.lock.json": {
+      "sha256": "26a511638c5485f9e4b259e2d2f74c4397677b876267d457a1b9255ef4e5f22f",
+      "size": 19687
+    },
+    "dsl4-manifest.json": {
+      "sha256": "c433154df401cbb05ad048d83f387a04e2d063b885b6ad0008520944189aa387",
+      "size": 22286
+    },
+    "dsl4-web-artifacts.lock.json": {
+      "sha256": "c2720be7a657a9aa64756662d029816f651b143787fb81d8d9e1ec9bf689e021",
+      "size": 2264
+    },
+    "index.html": {
+      "sha256": "2d2b5bdcde332e8a06643744a31c6530a1a0152c73ba0f3670da803905f5ff1e",
+      "size": 5845
+    },
+    "my-urashima-2-poses-blocks-4.0.sb3": {
+      "sha256": "8c4350f2a279545bd146cb5c6d20e5273de246f1e31170df93619b3fe41c17dc",
+      "size": 11193370
+    },
+    "my-urashima-3-poses-blocks-4.0.sb3": {
+      "sha256": "0bfe1c76afd90ee2309e9a1f5dd570fd5cdc0f50fc3ea6a1f5118899ba10ad80",
+      "size": 11193537
+    },
+    "my-urashima-4-poses-blocks-4.0.sb3": {
+      "sha256": "ef73cdfe488422c1c7b38e942ee52e53716222f8d6059bf5ffebc8f396d2fa7b",
+      "size": 11193653
+    },
+    "my-urashima-4.0.sb3": {
+      "sha256": "a7035149999f40d06fcec14a61af7ccc3b65cb1a43adb13de3a33ef2920bd7df",
+      "size": 11160733
+    },
+    "my-urashima-blocks-4.0.sb3": {
+      "sha256": "6c1e008924bf9e384b9c68f576cc146d585b64395642280f0819867fb7d2b82e",
+      "size": 11192918
+    },
+    "my-urashima.k4.yml": {
+      "sha256": "60d0e04d97bf30165b5b2ed7b7fa760c999a15bfe2c46ec5006697a36609efa5",
+      "size": 14890
+    },
+    "my-urashima.manifest.json": {
+      "sha256": "c47a11955b30175f8906b844cac1625340f38f42f369af7f187a9595807eec4d",
+      "size": 30169
+    },
+    "my-urashima.sb3": {
+      "sha256": "acb5a3e922ee99e4f44c630485c18f60028a91107ed67e0ea8caa8a0a6fdbf8a",
+      "size": 9883526
+    },
+    "my-urashima.txt": {
+      "sha256": "c0f4e2b284df744f8e55fc01197cd19db45780400c8dcc824f300b7390d4129b",
+      "size": 8522
+    },
+    "project-assets-dsl4.yml": {
+      "sha256": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020",
+      "size": 10410
+    },
+    "project-assets.yml": {
+      "sha256": "72b55d5fb150133e3261d55cbcc056df3a5abe4df8c6d34cf20983bc13416600",
+      "size": 428
+    },
+    "publication.json": {
+      "sha256": "94858417e2545439d3b49a472ed97fbbbf1b238fd7e840303f54369a02e88dd7",
+      "size": 380
+    },
+    "sample.config.json": {
+      "sha256": "9348f5fbe2f87b4c646673c63b604a85323c48b088838e0812afb728bcae099a",
+      "size": 3387
+    },
+    "web-4.0/index.html": {
+      "sha256": "6283e5cbb29aa7f4f7f4b94a022ffd9c276051c335878367516a3772f87f07aa",
+      "size": 21498785
+    },
+    "web-blocks-4.0/index.html": {
+      "sha256": "2f6d3f935e5155c4ddef7db2e4e07bc5e7b109937735a6039be974507ef566bd",
+      "size": 21538662
+    }
+  }
+}
