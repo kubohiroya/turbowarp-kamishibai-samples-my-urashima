@@ -17,19 +17,20 @@ import {parse} from 'yaml';
 import {appBasePath, vendoredExtensionsDirectory} from './app-dependency.ts';
 import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {
-  resolveBlockAuthoringBuilder,
+  appCheckoutDirectory,
+  resolveAppCheckout,
   type BlockAuthoringIdentity,
-} from './block-authoring-builder.ts';
+} from '@kubohiroya/turbowarp-kamishibai-work-tools/app-checkout';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {
   attachConfigurationDeclarations, buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord,
 } from './build-my-urashima-workshop-blocks.ts';
 import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames, writeMyUrashimaSceneModules} from './my-urashima-workshop.ts';
 import {buildPackagedWeb, type PackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
-import type {ScratchProject, ScratchTarget} from './scratch.ts';
+import type {ScratchProject, ScratchTarget} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
 import {arrangeSb3} from './arrange-sb3.ts';
-import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
+import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
 import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 import type {
   DependencyRecord,
@@ -167,13 +168,17 @@ function inspectProject(
   };
 }
 
+/** Blocks are authored with the same settings as the parent work. */
+async function resolveUrashimaAppCheckout() {
+  const {blockAuthoring, runtime} = await readDsl4StoryConfig(urashima4Directory);
+  return resolveAppCheckout(appCheckoutDirectory(projectRoot), {...blockAuthoring, runtime});
+}
+
 async function canonicalizeSb3(
   inputPath: string,
   sourceDirectory: string,
-  refreshRuntime?: (sourceDirectory: string) => Promise<void>,
 ): Promise<Buffer> {
   await importSb3({inputPath, outputDirectory: sourceDirectory});
-  await refreshRuntime?.(sourceDirectory);
   const first = await createDeterministicSb3(sourceDirectory);
   const second = await createDeterministicSb3(sourceDirectory);
   assertSameBytes(
@@ -262,7 +267,7 @@ export async function buildMyUrashimaDsl4({
       canonicalBytes,
       assetEntries.map(([id]) => id),
     );
-    const blockAuthoring = await resolveBlockAuthoringBuilder();
+    const blockAuthoring = await resolveUrashimaAppCheckout();
     assert(config.blocksOutput, 'The workshop block source output must be configured.');
     const source = await readFile(sourcePath, 'utf8');
     const dialogueSource = createMyUrashimaDialogueSource(source);
@@ -291,18 +296,17 @@ export async function buildMyUrashimaDsl4({
     if (authored.error) throw authored.error;
     assert.equal(authored.status, 0, authored.stdout + authored.stderr);
     await attachConfigurationDeclarations(blockInputPath, blockAuthoring.root);
-    await simplifyPublishedDsl4Blocks(blockInputPath, blockAuthoring.root, blockAuthoring.identity.sourceSections ?? false, path.dirname(sourcePath));
+    await simplifyPublishedDsl4Blocks(blockInputPath, blockAuthoring.root, blockAuthoring.identity.sourceSections, path.dirname(sourcePath));
     await attachConfigurationDeclarations(blockInputPath, blockAuthoring.root);
     const legacyBlocksBytes = await canonicalizeSb3(
       blockInputPath,
       path.join(temporaryDirectory, 'block-source-canonical'),
-      blockAuthoring.refreshRuntime,
     );
     const editableBytes = await migrateEditableBlockSource(legacyBlocksBytes, {
       appRoot: blockAuthoring.root, entryFile: path.basename(sourcePath),
     });
     const blocksBytes = await layOutStageScripts(editableBytes, {
-      layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput), writeLock,
+      layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput), writeLock, arrange: arrangeSb3,
     });
     const blocksArchive = unzipSync(new Uint8Array(blocksBytes));
     const blocksProject = JSON.parse(strFromU8(blocksArchive['project.json']!)) as ScratchProject;

@@ -18,10 +18,11 @@ import {
 } from './my-urashima-workshop.ts';
 import type {WorkshopPoseCount} from './my-urashima-workshop.ts';
 import type {DependencyRecord, ProjectAssetSpecification} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
-import type {ScratchProject} from './scratch.ts';
+import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
-import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
+import {arrangeSb3} from './arrange-sb3.ts';
+import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
 
 export interface WorkshopBlockRecord extends DependencyRecord {
   poseCount: WorkshopPoseCount;
@@ -67,7 +68,6 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
   princess: ProjectAssetSpecification;
   authoring: {
     cli: string; root: string; authorOptions: readonly string[];
-    refreshRuntime?: (sourceDirectory: string) => Promise<void>;
   };
   /** Lay the Stage out in the editor and record it, instead of applying the recorded layout. */
   writeLock: boolean;
@@ -114,7 +114,6 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     await simplifyPublishedDsl4Blocks(authoredPath, options.authoring.root, options.authoring.authorOptions[options.authoring.authorOptions.indexOf('--block-sections') + 1] === 'true', path.dirname(sourcePath));
     await attachConfigurationDeclarations(authoredPath, options.authoring.root);
     await importSb3({inputPath: authoredPath, outputDirectory: imported});
-    await options.authoring.refreshRuntime?.(imported);
     const first = await createDeterministicSb3(imported);
     const second = await createDeterministicSb3(imported);
     assertSameBytes(
@@ -128,6 +127,7 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     const outputName = `my-urashima-${poseCount}-poses-blocks-4.0.sb3`;
     const bytes = await layOutStageScripts(editableBytes, {
       layoutPath: stageLayoutPath(options.storyDirectory, outputName), writeLock: options.writeLock,
+      arrange: arrangeSb3,
     });
     const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;
     verifyStructuredBlockSource(project, source);

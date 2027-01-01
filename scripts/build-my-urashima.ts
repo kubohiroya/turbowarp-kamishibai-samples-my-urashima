@@ -16,7 +16,7 @@ import {strFromU8, unzipSync} from 'fflate';
 import {parse as parseYaml} from 'yaml';
 
 import {urashima3Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
-import type {ScratchProject} from './scratch.ts';
+import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 import type {
   ArtifactsLock,
