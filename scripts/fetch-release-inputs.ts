@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 
 import {projectRoot} from './app-dependency.ts';
-import {fetchAppAndReleaseInputs} from './app-and-release-inputs.ts';
+import {fetchAppAndReleaseInputs} from '@kubohiroya/turbowarp-kamishibai-work-tools/fetch-pinned-files';
 import {urashima3Package, urashima4Package} from './urashima-packages.ts';
 
 const parent = JSON.parse(await readFile(path.join(projectRoot, 'parent-inputs.json'), 'utf8')) as {
@@ -35,4 +35,5 @@ try {
 } finally {
   await rm(mirror, {recursive: true, force: true});
 }
-await fetchAppAndReleaseInputs();
+const count = await fetchAppAndReleaseInputs(projectRoot);
+process.stdout.write(`Verified ${count} pinned release inputs.\n`);

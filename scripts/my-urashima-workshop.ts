@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import {parse, stringify} from 'yaml';
 
-import type {Dsl4Story} from './dsl4.ts';
+import type {Dsl4Story} from '@kubohiroya/turbowarp-kamishibai-work-tools/dsl4-story';
 
 export const workshopPoseCounts = [2, 3, 4] as const;
 export type WorkshopPoseCount = (typeof workshopPoseCounts)[number];

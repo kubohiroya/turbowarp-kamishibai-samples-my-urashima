@@ -9,7 +9,7 @@ import {readPreviousEditions} from '@kubohiroya/turbowarp-kamishibai-work-tools/
 import {retainPreviousPages} from '@kubohiroya/turbowarp-kamishibai-work-tools/retain-pages';
 import {readThumbnailGallery} from '@kubohiroya/turbowarp-kamishibai-work-tools/thumbnail-gallery';
 import {projectRoot, readAppRelease, work} from './app-dependency.ts';
-import {renderEditorButton} from './editor-button.ts';
+import {renderEditorButton} from '@kubohiroya/turbowarp-kamishibai-work-tools/editor-button';
 
 const publication = JSON.parse(await readFile(path.join(projectRoot, 'site/publication.json'), 'utf8')) as {
   title: string;
