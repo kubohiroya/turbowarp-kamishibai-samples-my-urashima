@@ -8,16 +8,22 @@
   "engines": {
     "node": ">=24"
   },
+  "kamishibaiWork": {
+    "repository": "kubohiroya/turbowarp-kamishibai-samples-my-urashima",
+    "acceptedSb3Repositories": [
+      "kubohiroya/turbowarp-kamishibai-samples"
+    ]
+  },
   "scripts": {
     "fetch:inputs": "node scripts/fetch-release-inputs.ts",
     "build": "node scripts/build-publication.ts",
-    "pack:publication": "node scripts/pack-work-publication.ts my-urashima stories/my-urashima dist/stories/my-urashima .tmp/publication",
+    "pack:publication": "kamishibai-work-tools pack-publication my-urashima stories/my-urashima dist/stories/my-urashima .tmp/publication",
     "update:artifacts": "pnpm run update:my-urashima && pnpm run update:dsl4",
     "update:my-urashima": "node scripts/build-my-urashima.ts --write-lock",
     "update:dsl4": "node scripts/build-my-urashima-dsl4.ts --write-lock",
     "validate:dsl4": "node scripts/validate-my-urashima-dsl4.ts",
-    "previous-pages:status": "node scripts/previous-pages.ts status",
-    "previous-pages:publish": "node scripts/previous-pages.ts publish"
+    "previous-pages:status": "kamishibai-work-tools previous-pages status",
+    "previous-pages:publish": "kamishibai-work-tools previous-pages publish"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "3.2.5",
@@ -25,7 +31,7 @@
   },
   "devDependencies": {
     "@kubohiroya/sb3-toolchain": "^0.35.3",
-    "@kubohiroya/turbowarp-kamishibai-work-tools": "0.1.0",
+    "@kubohiroya/turbowarp-kamishibai-work-tools": "0.3.0",
     "@kubohiroya/turbowarp-sb3-save-format": "0.8.6",
     "@turbowarp/packager": "3.13.0",
     "playwright": "1.65.1",

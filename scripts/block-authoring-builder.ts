@@ -9,7 +9,7 @@ import {strFromU8, unzipSync} from 'fflate';
 
 import {urashima4Directory} from './urashima-packages.ts';
 import {appBasePath} from './app-dependency.ts';
-import {readDsl4StoryConfig} from './story-config.ts';
+import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 
 import {assertBlockSourceRuntimeWrapper} from './build-dsl4-block-source.ts';
 

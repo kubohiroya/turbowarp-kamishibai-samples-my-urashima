@@ -14,8 +14,8 @@ import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
-import {appBasePath} from './app-dependency.ts';
-import {readDsl4StoryConfig} from './story-config.ts';
+import {appBasePath, vendoredExtensionsDirectory} from './app-dependency.ts';
+import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {
   resolveBlockAuthoringBuilder,
   type BlockAuthoringIdentity,
@@ -25,17 +25,17 @@ import {
   attachConfigurationDeclarations, buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord,
 } from './build-my-urashima-workshop-blocks.ts';
 import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames, writeMyUrashimaSceneModules} from './my-urashima-workshop.ts';
-import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
+import {buildPackagedWeb, type PackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
-import {assertSameBytes} from './same-bytes.ts';
+import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
 import {arrangeSb3} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
-import {requireFresh} from './artifact-freshness.ts';
+import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 import type {
   DependencyRecord,
   Dsl4StoryConfig,
   ProjectAssetsManifest,
-} from './story-config.ts';
+} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 
 interface ProjectInspection {
   archiveEntryCount: number;
@@ -314,6 +314,7 @@ export async function buildMyUrashimaDsl4({
       const webInput = path.join(temporaryDirectory, config.blocksOutput);
       await writeFile(webInput, blocksBytes);
       blocksWeb = await buildPackagedWeb({
+        vendoredExtensionsDirectory,
         inputSb3Path: webInput,
         outputSampleDirectory: temporaryDirectory,
         rawWebConfig: {
@@ -448,6 +449,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const temporary = await mkdtemp(path.join(tmpdir(), 'my-urashima-web-'));
     try {
       const web = await buildPackagedWeb({
+        vendoredExtensionsDirectory,
         inputSb3Path: result.outputPath,
         outputSampleDirectory: temporary,
         rawWebConfig: result.config.web,

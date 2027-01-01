@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {appBaseRelativePath, projectRoot, readAppRelease} from './app-dependency.ts';
-import {fetchPinnedFiles, type PinnedInput} from './fetch-pinned-files.ts';
+import {fetchPinnedFiles, type PinnedInput} from '@kubohiroya/turbowarp-kamishibai-work-tools/fetch-pinned-files';
 
 export async function fetchAppAndReleaseInputs(): Promise<void> {
   const [{files}, app] = await Promise.all([
