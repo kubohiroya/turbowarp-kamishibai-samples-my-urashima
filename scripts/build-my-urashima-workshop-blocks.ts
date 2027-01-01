@@ -17,10 +17,10 @@ import {
   writeMyUrashimaSceneModules,
 } from './my-urashima-workshop.ts';
 import type {WorkshopPoseCount} from './my-urashima-workshop.ts';
-import type {DependencyRecord, ProjectAssetSpecification} from './story-config.ts';
+import type {DependencyRecord, ProjectAssetSpecification} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
-import {assertSameBytes} from './same-bytes.ts';
+import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 
 export interface WorkshopBlockRecord extends DependencyRecord {

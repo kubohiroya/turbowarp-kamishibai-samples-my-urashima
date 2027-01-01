@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {copyFile, cp, mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {projectRoot} from './app-dependency.ts';
+import {projectRoot, vendoredExtensionsDirectory} from './app-dependency.ts';
 import {buildMyUrashima} from './build-my-urashima.ts';
 import {buildMyUrashimaDsl4} from './build-my-urashima-dsl4.ts';
-import {buildPackagedWeb, type PackagedWebResult} from './build-packaged-web.ts';
-import {readDsl4StoryConfig} from './story-config.ts';
+import {buildPackagedWeb, type PackagedWebResult} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
+import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 
 const sourceDirectory = path.join(projectRoot, 'stories/my-urashima');
 const outputDirectory = path.join(projectRoot, 'dist/stories/my-urashima');
@@ -20,6 +20,7 @@ const build = await buildMyUrashimaDsl4({
   verifyCommittedOutput: false,
 });
 const web = await buildPackagedWeb({
+  vendoredExtensionsDirectory,
   inputSb3Path: build.outputPath,
   outputSampleDirectory: outputDirectory,
   rawWebConfig: config.web,

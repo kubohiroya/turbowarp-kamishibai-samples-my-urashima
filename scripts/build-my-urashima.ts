@@ -17,7 +17,7 @@ import {parse as parseYaml} from 'yaml';
 
 import {urashima3Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import type {ScratchProject} from './scratch.ts';
-import {requireFresh} from './artifact-freshness.ts';
+import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 import type {
   ArtifactsLock,
   AssetManifest,
@@ -26,7 +26,7 @@ import type {
   ProjectAssetSpecification,
   ProjectAssetsManifest,
   StoryConfig,
-} from './story-config.ts';
+} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {replaceStoryDate, storyDateMetadata, type StoryDateMetadata} from './story-date.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
