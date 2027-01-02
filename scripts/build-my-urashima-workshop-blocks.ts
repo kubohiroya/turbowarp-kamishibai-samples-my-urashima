@@ -1,15 +1,11 @@
-import {installReturnToTitle} from './install-return-to-title.ts';
-import {migrateEditableBlockSource} from './migrate-embedded-yaml.ts';
-import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {copyFile, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
 
 import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
-import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
+import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
 import {
@@ -19,9 +15,8 @@ import {
 import type {WorkshopPoseCount} from './my-urashima-workshop.ts';
 import type {DependencyRecord, ProjectAssetSpecification} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
-import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
-import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
-import {arrangeSb3} from './arrange-sb3.ts';
+import {loadWorkSb3} from './app-dependency.ts';
+import {sb3Arranger} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
 
 export interface WorkshopBlockRecord extends DependencyRecord {
@@ -30,21 +25,13 @@ export interface WorkshopBlockRecord extends DependencyRecord {
 }
 const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 
-/**
- * Keep each document's declarations (assets) in that document's own script.
- *
- * The authoring CLI writes them as separate configuration hats, which the legacy reader collects
- * into the entry. The App helper attaches them to their documents, as the tekona build does.
- */
-export async function attachConfigurationDeclarations(sb3Path: string, appRoot: string): Promise<void> {
-  const {mergeKamishibaiConfigurationDeclarations} = await import(pathToFileURL(
-    path.join(appRoot, 'dist/dsl4/embedded-yaml-include-views.js'),
-  ).href);
-  const archive = unzipSync(await readFile(sb3Path));
-  archive['project.json'] = strToU8(JSON.stringify(
-    mergeKamishibaiConfigurationDeclarations(JSON.parse(strFromU8(archive['project.json']!))),
-  ));
-  await writeFile(sb3Path, zipSync(archive, {mtime: new Date(1980, 0, 1)}));
+/** Turn authored block scripts into the editable form, with the settings kept in each document. */
+export async function editableBlockSource(authored: Uint8Array, {appRoot, entryFile, ...options}: {
+  appRoot: string; assetRoot: string; sourceSections: boolean; entryFile: string;
+}): Promise<Buffer> {
+  const {attachDocumentSettings, embedBlockDocuments, simplifyBlocks} = await loadWorkSb3(appRoot);
+  const {archive} = await simplifyBlocks(attachDocumentSettings(authored), options);
+  return embedBlockDocuments(attachDocumentSettings(archive), {entryFile});
 }
 
 /** Build the bundled image payloads with the same release that authors the blocks. */
@@ -67,11 +54,13 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
   temporaryDirectory: string;
   princess: ProjectAssetSpecification;
   authoring: {
-    cli: string; root: string; authorOptions: readonly string[];
+    cli: string; root: string; authorOptions: readonly string[]; identity: {sourceSections: boolean};
   };
   /** Lay the Stage out in the editor and record it, instead of applying the recorded layout. */
   writeLock: boolean;
 }): Promise<{record: WorkshopBlockRecord; bytes: Buffer}[]> {
+  const {assertStoryBlocks, installReturnToTitle} = await loadWorkSb3(options.authoring.root);
+  const arrangeSb3 = await sb3Arranger(options.authoring.root);
   const outputs: {record: WorkshopBlockRecord; bytes: Buffer}[] = [];
   for (const poseCount of workshopPoseCounts) {
     const source = createMyUrashimaDialogueSource(createMyUrashimaPoseVariant(options.source, poseCount));
@@ -109,20 +98,9 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     ], {cwd: options.authoring.root, encoding: 'utf8'});
     if (authored.error) throw authored.error;
     assert.equal(authored.status, 0, authored.stdout + authored.stderr);
-    await attachConfigurationDeclarations(authoredPath, options.authoring.root);
-    const imported = prefix + '-source';
-    await simplifyPublishedDsl4Blocks(authoredPath, options.authoring.root, options.authoring.authorOptions[options.authoring.authorOptions.indexOf('--block-sections') + 1] === 'true', path.dirname(sourcePath));
-    await attachConfigurationDeclarations(authoredPath, options.authoring.root);
-    await importSb3({inputPath: authoredPath, outputDirectory: imported});
-    const first = await createDeterministicSb3(imported);
-    const second = await createDeterministicSb3(imported);
-    assertSameBytes(
-      Buffer.from(first.archive),
-      Buffer.from(second.archive),
-      `my-urashima-${poseCount}-poses block source is not reproducible from one directory.`,
-    );
-    const editableBytes = await migrateEditableBlockSource(first.archive, {
-      appRoot: options.authoring.root, entryFile: `my-urashima-${poseCount}-poses.k4.yml`,
+    const editableBytes = await editableBlockSource(await readFile(authoredPath), {
+      appRoot: options.authoring.root, sourceSections: options.authoring.identity.sourceSections,
+      assetRoot: path.dirname(sourcePath), entryFile: path.basename(sourcePath),
     });
     const outputName = `my-urashima-${poseCount}-poses-blocks-4.0.sb3`;
     const bytes = await layOutStageScripts(editableBytes, {
@@ -130,7 +108,7 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
       arrange: arrangeSb3,
     });
     const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;
-    verifyStructuredBlockSource(project, source);
+    await assertStoryBlocks(bytes, await readFile(sourcePath, 'utf8'), {storyDirectory: path.dirname(sourcePath)});
     const princess = project.targets.find(({name}) => name === 'Princess');
     assert(princess);
     for (const name of poseNames) assert(princess.costumes.some((costume) => costume.name === name));
