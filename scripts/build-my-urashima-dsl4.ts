@@ -1,7 +1,4 @@
-import {installReturnToTitle} from './install-return-to-title.ts';
 import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
-import {migrateEditableBlockSource} from './migrate-embedded-yaml.ts';
-import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -14,22 +11,21 @@ import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
-import {appBasePath, vendoredExtensionsDirectory} from './app-dependency.ts';
+import {appBasePath, loadWorkSb3, vendoredExtensionsDirectory} from './app-dependency.ts';
 import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {
   appCheckoutDirectory,
   resolveAppCheckout,
   type BlockAuthoringIdentity,
 } from '@kubohiroya/turbowarp-kamishibai-work-tools/app-checkout';
-import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {
-  attachConfigurationDeclarations, buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord,
+  buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, editableBlockSource, type WorkshopBlockRecord,
 } from './build-my-urashima-workshop-blocks.ts';
 import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames, writeMyUrashimaSceneModules} from './my-urashima-workshop.ts';
 import {buildPackagedWeb, type PackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
 import type {ScratchProject, ScratchTarget} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
-import {arrangeSb3} from './arrange-sb3.ts';
+import {sb3Arranger} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
 import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 import type {
@@ -236,6 +232,9 @@ export async function buildMyUrashimaDsl4({
 
   const committedOutputPath = path.join(storyDirectory, config.output);
   const artifactLockPath = path.join(storyDirectory, config.artifactsLock as string);
+  const blockAuthoring = await resolveUrashimaAppCheckout();
+  const {assertStoryBlocks, installReturnToTitle} = await loadWorkSb3(blockAuthoring.root);
+  const arrangeSb3 = await sb3Arranger(blockAuthoring.root);
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'my-urashima-dsl4-'));
   try {
     const importedBase = path.join(temporaryDirectory, 'base-source');
@@ -267,7 +266,6 @@ export async function buildMyUrashimaDsl4({
       canonicalBytes,
       assetEntries.map(([id]) => id),
     );
-    const blockAuthoring = await resolveUrashimaAppCheckout();
     assert(config.blocksOutput, 'The workshop block source output must be configured.');
     const source = await readFile(sourcePath, 'utf8');
     const dialogueSource = createMyUrashimaDialogueSource(source);
@@ -295,22 +293,16 @@ export async function buildMyUrashimaDsl4({
     );
     if (authored.error) throw authored.error;
     assert.equal(authored.status, 0, authored.stdout + authored.stderr);
-    await attachConfigurationDeclarations(blockInputPath, blockAuthoring.root);
-    await simplifyPublishedDsl4Blocks(blockInputPath, blockAuthoring.root, blockAuthoring.identity.sourceSections, path.dirname(sourcePath));
-    await attachConfigurationDeclarations(blockInputPath, blockAuthoring.root);
-    const legacyBlocksBytes = await canonicalizeSb3(
-      blockInputPath,
-      path.join(temporaryDirectory, 'block-source-canonical'),
-    );
-    const editableBytes = await migrateEditableBlockSource(legacyBlocksBytes, {
-      appRoot: blockAuthoring.root, entryFile: path.basename(sourcePath),
+    const editableBytes = await editableBlockSource(await readFile(blockInputPath), {
+      appRoot: blockAuthoring.root, sourceSections: blockAuthoring.identity.sourceSections,
+      assetRoot: path.dirname(sourcePath), entryFile: path.basename(sourcePath),
     });
     const blocksBytes = await layOutStageScripts(editableBytes, {
       layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput), writeLock, arrange: arrangeSb3,
     });
     const blocksArchive = unzipSync(new Uint8Array(blocksBytes));
     const blocksProject = JSON.parse(strFromU8(blocksArchive['project.json']!)) as ScratchProject;
-    verifyStructuredBlockSource(blocksProject, dialogueSource);
+    await assertStoryBlocks(blocksBytes, await readFile(dialogueSourcePath, 'utf8'), {storyDirectory: temporaryDirectory});
     assert.deepEqual(blocksProject.targets.map(({name}) => name), project.targetNames);
     const blocksOutputPath = path.join(storyDirectory, config.blocksOutput);
     let blocksWeb: PackagedWeb = {enabled: false};
