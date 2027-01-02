@@ -10,7 +10,9 @@
 
 **公開方式**：GitHub Actions（`.github/workflows/verify.yml`）が、`main` へのマージ時にビルド・検証して GitHub Pages へ自動公開します。`gh-pages` ブランチは使いません。方式の選び方はカタログの[公開方式の方針](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/main/AGENTS.md#作品リポジトリのpages公開方式)に従います。
 
-過去の公開版は、`legacy/pages-<版ID>` ブランチに残した公開時のスナップショットを `pnpm previous-pages:publish` で ZIP にし、GitHub Release（`pages-<日付>-<ハッシュ>`）に保存します。Pages には現行版と `latest/`、各公開版の案内ページとメタデータ（`/<版ID>/`・`/<版ID>/metadata.json`）だけを配信し、旧版の URL は案内ページへ転送します。ただし、docs の教材・ガイドやサンプル集のカタログが直接参照している版は、`site/previous-pages.json` の `retainUrl` で Pages に残します。
+過去の公開版は、`legacy/pages-<版ID>` ブランチに残した公開時のスナップショットを GitHub Actions で ZIP にし、GitHub Release（`pages-<日付>-<ハッシュ>`）に保存します。Pages には現行版と `latest/`、各公開版の案内ページとメタデータ（`/<版ID>/`・`/<版ID>/metadata.json`）だけを配信し、旧版の URL は案内ページへ転送します。ただし、docs の教材・ガイドやサンプル集のカタログが直接参照している版は、`site/previous-pages.json` の `retainUrl` で Pages に残します。
+
+配布する SB3 と退役した版の ZIP は、手作業で添付しません。作り直した SB3 がある状態で `pnpm release:record` を実行し、配布先・サイズ・SHA-256 を記録してから PR を出します。`main` へのマージ後、GitHub Actions（`.github/workflows/release.yml`）が同じファイルを作り直し、記録と一致したときだけ GitHub Release に公開して、その後に Pages を更新します。公開済みのファイルは置き換えません。過去の公開版を記録するときは、先に保存用ブランチを push します。
 
 ## ビルド
 

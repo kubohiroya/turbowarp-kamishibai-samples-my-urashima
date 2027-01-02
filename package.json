@@ -22,6 +22,7 @@
     "update:my-urashima": "node scripts/build-my-urashima.ts --write-lock",
     "update:dsl4": "node scripts/build-my-urashima-dsl4.ts --write-lock",
     "validate:dsl4": "node scripts/validate-my-urashima-dsl4.ts",
+    "release:record": "node scripts/release-files.ts record",
     "previous-pages:status": "kamishibai-work-tools previous-pages status",
     "previous-pages:publish": "kamishibai-work-tools previous-pages publish"
   },
